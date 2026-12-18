@@ -1,0 +1,99 @@
+---
+const channelId = import.meta.env.PUBLIC_YOUTUBE_CHANNEL_ID || '';
+const channelUrl = channelId ? `https://www.youtube.com/channel/${channelId}` : 'https://www.youtube.com/';
+
+const fallbackVideos = [
+  {
+    id: 'dQw4w9WgXcQ',
+    title: '超大型門型5面加工機による精密フレーム加工の様子',
+    date: '2026.10.15',
+    thumb: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80',
+    isDemo: true,
+  },
+  {
+    id: 'dQw4w9WgXcQ',
+    title: 'FA自動機・省力化ラインの社内デバッグ＆動作テスト',
+    date: '2026.09.20',
+    thumb: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80',
+    isDemo: true,
+  },
+  {
+    id: 'dQw4w9WgXcQ',
+    title: '脱臭機ブランド「Shuman」工場環境改善デモンストレーション',
+    date: '2026.08.10',
+    thumb: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80',
+    isDemo: true,
+  },
+];
+---
+
+<div class="mt-14 pt-12 border-t border-slate-200">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+    <div>
+      <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-1">YOUTUBE CHANNEL</p>
+      <h2 class="text-2xl font-bold text-brand-primary">動画で見るシオガイ精機</h2>
+    </div>
+    <a href={channelUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-secondary hover:underline">
+      公式YouTubeチャンネルを見る ↗
+    </a>
+  </div>
+
+  <div id="youtube-feed-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {fallbackVideos.map((v) => (
+      <button
+        type="button"
+        data-video-id={v.id}
+        data-video-title={v.title}
+        data-is-demo={v.isDemo ? 'true' : 'false'}
+        class="yt-video-card text-left rounded-2xl border border-slate-200 bg-surface-gray overflow-hidden hover:border-brand-secondary hover:shadow-md transition group flex flex-col"
+      >
+        <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+          <img src={v.thumb} alt={v.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+            <span class="w-12 h-12 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="p-4 flex-grow">
+          <div class="font-en text-[11px] text-ink-muted mb-1">{v.date}</div>
+          <h3 class="text-sm font-bold text-brand-primary leading-snug group-hover:text-brand-secondary transition">{v.title}</h3>
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script define:vars={{ channelId, channelUrl }}>
+  (function () {
+    function bindPlayHandlers() {
+      document.querySelectorAll('.yt-video-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-video-id');
+          const title = card.getAttribute('data-video-title') || 'YouTube動画';
+          const isDemo = card.getAttribute('data-is-demo') === 'true';
+
+          if (isDemo && !channelId) {
+            if (typeof window.showToast === 'function') {
+              window.showToast('環境変数 PUBLIC_YOUTUBE_CHANNEL_ID を設定すると公式動画が自動再生されます');
+            }
+            return;
+          }
+
+          if (typeof window.openDetailModal === 'function' && id) {
+            window.openDetailModal(
+              title,
+              `<div class="aspect-video w-full rounded-xl overflow-hidden bg-black">
+                <iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${title}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>`
+            );
+          }
+        });
+      });
+    }
+
+    bindPlayHandlers();
+  })();
+</script>

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "al-01",
+    "category": "アルミニウム",
+    "name": "チャンバー",
+    "precision": "0.02 0.02 0.02",
+    "size": "80(H)×220(W)×300(L)",
+    "material": "A5052",
+    "color": "334155",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/a_b_05.jpg"
+  },
+  {
+    "id": "al-02",
+    "category": "アルミニウム",
+    "name": "真空チャンバー",
+    "precision": "0.05 0.05 0.03",
+    "size": "130(H)×950(W)×1250(L)",
+    "material": "A5052",
+    "color": "334155",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/a_b_04.jpg"
+  },
+  {
+    "id": "al-03",
+    "category": "アルミニウム",
+    "name": "ハンドアーム",
+    "precision": "0.03 0.03 0.02",
+    "size": "30(H)×900(W)×2200(L)",
+    "material": "A5052",
+    "color": "334155",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/a_b_03.jpg"
+  },
+  {
+    "id": "al-04",
+    "category": "アルミニウム",
+    "name": "真空チャンバー",
+    "precision": "0.05 0.05 0.02",
+    "size": "250(H)×800(W)×1350(L)",
+    "material": "A5052",
+    "color": "334155",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/a_b_02.jpg"
+  },
+  {
+    "id": "al-05",
+    "category": "アルミニウム",
+    "name": "真空チャンバー",
+    "precision": "0.05 0.05",
+    "size": "180(H)×1400(W)×1400(L)",
+    "material": "A5052",
+    "color": "334155",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/06/img_product01-508x354.png"
+  },
+  {
+    "id": "ir-01",
+    "category": "鉄鋼",
+    "name": "リニアベース",
+    "precision": "0.05 0.05",
+    "size": "90(H)×1300(W)×5700(L)",
+    "material": "角パイプ",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/c_b_05.jpg"
+  },
+  {
+    "id": "ir-02",
+    "category": "鉄鋼",
+    "name": "ブラケット",
+    "precision": "0.03 0.03",
+    "size": "60(H)×620(W)×1400(L)",
+    "material": "角パイプ",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/c_b_04.jpg"
+  },
+  {
+    "id": "ir-03",
+    "category": "鉄鋼",
+    "name": "フレーム",
+    "precision": "0.05 0.05",
+    "size": "75(H)×920(W)×1600(L)",
+    "material": "角パイプ",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/c_b_03.jpg"
+  },
+  {
+    "id": "ir-04",
+    "category": "鉄鋼",
+    "name": "フレーム",
+    "precision": "",
+    "size": "550(H)×1150(W)×2250(L)",
+    "material": "チャンネル",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/c_b_02.jpg"
+  },
+  {
+    "id": "ir-05",
+    "category": "鉄鋼",
+    "name": "駆動軸ブラケット",
+    "precision": "0.02 0.02 0.02",
+    "size": "140(H)×240(W)×330(L)",
+    "material": "SS400",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/c_b_01.jpg"
+  },
+  {
+    "id": "ir-06",
+    "category": "鉄鋼",
+    "name": "面板ベース",
+    "precision": "0.05 0.05",
+    "size": "20(H)×1990(W)×3500(L)",
+    "material": "SS400",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/b_b_05.jpg"
+  },
+  {
+    "id": "ir-07",
+    "category": "鉄鋼",
+    "name": "リニアプレート",
+    "precision": "0.02 0.02",
+    "size": "21(H)×1800(W)×2100(L)",
+    "material": "SS400",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/b_b_04.jpg"
+  },
+  {
+    "id": "ir-08",
+    "category": "鉄鋼",
+    "name": "圧力プレート",
+    "precision": "0.01 0.01 0.01",
+    "size": "70(H)×2250(W)×2270(L)",
+    "material": "SS400",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/b_b_03.jpg"
+  },
+  {
+    "id": "ir-09",
+    "category": "鉄鋼",
+    "name": "上昇フランジ",
+    "precision": "0.02 0.02",
+    "size": "210(H)×1850Φ",
+    "material": "SS400",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/b_b_02.jpg"
+  },
+  {
+    "id": "ir-10",
+    "category": "鉄鋼",
+    "name": "スライドプレート",
+    "precision": "0.01 0.02",
+    "size": "55(H)×65(W)×295(L)",
+    "material": "S45C",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/b_b_01.jpg"
+  },
+  {
+    "id": "sus-01",
+    "category": "ステンレス",
+    "name": "アーム",
+    "precision": "0.03 0.03",
+    "size": "8(H)×80(W)×143(L)",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/e_b_05.jpg"
+  },
+  {
+    "id": "sus-02",
+    "category": "ステンレス",
+    "name": "圧力カバー",
+    "precision": "",
+    "size": "95(H)×1000(W)×1100(L)",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/e_b_04.jpg"
+  },
+  {
+    "id": "sus-03",
+    "category": "ステンレス",
+    "name": "搬送アーム",
+    "precision": "0.02",
+    "size": "100(H)×190(W)×310(L)",
+    "material": "SUS304/440C",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/e_b_03.jpg"
+  },
+  {
+    "id": "sus-04",
+    "category": "ステンレス",
+    "name": "昇降ブラケット",
+    "precision": "0.01 0.03",
+    "size": "500(H)×1800(W)×1800(L)",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/e_b_02.jpg"
+  },
+  {
+    "id": "sus-05",
+    "category": "ステンレス",
+    "name": "SUS真空チャンバー",
+    "precision": "0.03 0.03",
+    "size": "800(H)×1690(W)×1820(L)",
+    "material": "SUS304（GBB）",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/e_b_01.jpg"
+  },
+  {
+    "id": "sus-06",
+    "category": "ステンレス",
+    "name": "ディスク",
+    "precision": "0.02 0.02",
+    "size": "10.5(H)×250Φ",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/d_b_05.jpg"
+  },
+  {
+    "id": "sus-07",
+    "category": "ステンレス",
+    "name": "SUS真空チャンバー",
+    "precision": "0.03 0.03",
+    "size": "830(H)×1700(W)×1800(L)",
+    "material": "SUS304（GBB）",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/d_b_04.jpg"
+  },
+  {
+    "id": "sus-08",
+    "category": "ステンレス",
+    "name": "SUS真空チャンバー",
+    "precision": "0.03 0.03",
+    "size": "830(H)×1700(W)×1800(L)",
+    "material": "SUS304（GBB）",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/d_b_03.jpg"
+  },
+  {
+    "id": "sus-09",
+    "category": "ステンレス",
+    "name": "ブロックリング",
+    "precision": "0.05",
+    "size": "16(H)×327Φ",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/d_b_02.jpg"
+  },
+  {
+    "id": "sus-10",
+    "category": "ステンレス",
+    "name": "ブロックリング",
+    "precision": "0.05",
+    "size": "18(H)×327",
+    "material": "SUS304",
+    "color": "475569",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/d_b_01.jpg"
+  },
+  {
+    "id": "ov-01",
+    "category": "海外加工品",
+    "name": "軸受けプレート",
+    "precision": "",
+    "size": "25(H)×70(W)×85(L)",
+    "material": "SUS304",
+    "color": "466d6d",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/f_b_05.jpg"
+  },
+  {
+    "id": "ov-02",
+    "category": "海外加工品",
+    "name": "センサーブラケット",
+    "precision": "",
+    "size": "",
+    "material": "SUS304",
+    "color": "466d6d",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/f_b_04.jpg"
+  },
+  {
+    "id": "ov-03",
+    "category": "海外加工品",
+    "name": "軸",
+    "precision": "",
+    "size": "280Φ×340(L)",
+    "material": "S50C",
+    "color": "466d6d",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/f_b_03.jpg"
+  },
+  {
+    "id": "ov-04",
+    "category": "海外加工品",
+    "name": "海外生産マシン",
+    "precision": "",
+    "size": "",
+    "material": "",
+    "color": "466d6d",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/f_b_02.jpg"
+  },
+  {
+    "id": "ov-05",
+    "category": "海外加工品",
+    "name": "架台",
+    "precision": "0.2",
+    "size": "1300(H)×820(W)×970(L)",
+    "material": "SS角パイプ",
+    "color": "466d6d",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/f_b_01.jpg"
+  },
+  {
+    "id": "as-01",
+    "category": "組立製品",
+    "name": "距離調整装置",
+    "precision": "",
+    "size": "200(H)×500(W)×500(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_010.jpg"
+  },
+  {
+    "id": "as-02",
+    "category": "組立製品",
+    "name": "洗浄＆搬送機",
+    "precision": "",
+    "size": "1800(H)×1500(W)×4300(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_09.jpg"
+  },
+  {
+    "id": "as-03",
+    "category": "組立製品",
+    "name": "搬送ユニット",
+    "precision": "",
+    "size": "150(H)×300(W)×1200(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_08.jpg"
+  },
+  {
+    "id": "as-04",
+    "category": "組立製品",
+    "name": "距離調整装置",
+    "precision": "",
+    "size": "200(H)×500(W)×500(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_07.jpg"
+  },
+  {
+    "id": "as-05",
+    "category": "組立製品",
+    "name": "充填装置",
+    "precision": "",
+    "size": "1800(H)×1500(W)×1100(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_06.jpg"
+  },
+  {
+    "id": "as-06",
+    "category": "組立製品",
+    "name": "チャンバー開閉装置ユニット",
+    "precision": "",
+    "size": "150(H)×250(W)×350(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_05.jpg"
+  },
+  {
+    "id": "as-07",
+    "category": "組立製品",
+    "name": "ポッテング装置",
+    "precision": "",
+    "size": "1500(H)×1500(W)×1000(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_04.jpg"
+  },
+  {
+    "id": "as-08",
+    "category": "組立製品",
+    "name": "取出し搬送装置",
+    "precision": "",
+    "size": "1200(H)×1000(W)×12000(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_03.jpg"
+  },
+  {
+    "id": "as-09",
+    "category": "組立製品",
+    "name": "洗浄装置",
+    "precision": "",
+    "size": "1800(H)×1500(W)×4300(L)",
+    "material": "",
+    "color": "1E4E8C",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/g_b_02.jpg"
+  },
+  {
+    "id": "ds-01",
+    "category": "設計製作品",
+    "name": "穴加工装置",
+    "precision": "",
+    "size": "1300(H)×700(W)×1250(L)",
+    "material": "",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/h_b_05.jpg"
+  },
+  {
+    "id": "ds-02",
+    "category": "設計製作品",
+    "name": "検査装置",
+    "precision": "",
+    "size": "1350(H)×900(W)×900(L)",
+    "material": "",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/h_b_04.jpg"
+  },
+  {
+    "id": "ds-03",
+    "category": "設計製作品",
+    "name": "充填装置",
+    "precision": "",
+    "size": "1700(H)×1500(W)×1500(L)",
+    "material": "",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/h_b_03.jpg"
+  },
+  {
+    "id": "ds-04",
+    "category": "設計製作品",
+    "name": "加工装置",
+    "precision": "",
+    "size": "1200(H)×1400(W)×3500(L)",
+    "material": "",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/h_b_02.jpg"
+  },
+  {
+    "id": "ds-05",
+    "category": "設計製作品",
+    "name": "洗浄積載装置",
+    "precision": "",
+    "size": "2800(H)×3300(W)×6600(L)",
+    "material": "",
+    "color": "0F2A4A",
+    "img": "https://www.shiogai.co.jp/wp-content/uploads/2021/07/h_b_01.jpg"
+  }
+]

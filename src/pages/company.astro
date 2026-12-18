@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SmartImage from '../components/SmartImage.astro';
+---
+
+<BaseLayout title="企業情報・アクセス" description="株式会社シオガイ精機の会社概要、代表メッセージ、京都・久御山本社のアクセス情報をご案内します。">
+  <PageHeader pageKey="company" enLabel="COMPANY" title="企業情報（シオガイ精機とは）" lead="1992年の設立以来、京都・久御山を拠点に精密機械部品加工とFA自動機開発で日本のモノづくりを支え続けています。" crumbs={[{ label: '企業情報' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="bg-surface-gray rounded-2xl p-8 md:p-10 border border-slate-200">
+        <p class="font-en text-xs font-bold tracking-widest text-brand-secondary mb-2">MESSAGE &amp; PHILOSOPHY</p>
+        <h2 class="text-2xl font-bold text-brand-primary mb-4">「不可能を可能にする」挑戦の精神で、お客様と未来をつくる。</h2>
+        <p class="text-sm text-ink-main leading-relaxed mb-4">私たちシオガイ精機は、創業以来培ってきた高度な金属加工技術を礎に、FA自動機の設計・製造、さらにはベトナム拠点でのグローバル生産、自社開発製品「Shuman」へと事業領域を広げてまいりました。</p>
+        <p class="text-sm text-ink-main leading-relaxed">これからも「聞く」ではなく「聴く」姿勢を大切にし、お客様の現場に寄り添う真のモノづくりパートナーであり続けます。</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-6">会社概要</h2>
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <tbody class="divide-y divide-slate-200">
+              <tr><th class="p-3 sm:p-4 bg-surface-gray w-28 sm:w-1/3 font-bold text-brand-primary">社名</th><td class="p-3 sm:p-4">株式会社シオガイ精機（SHIOGAI SEIKI CO., LTD.）</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">設立</th><td class="p-3 sm:p-4">1992年</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">資本金</th><td class="p-3 sm:p-4">1,500万円</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">本社所在地</th><td class="p-3 sm:p-4">〒613-0034 京都府久世郡久御山町佐山新開地30</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">連絡先</th><td class="p-3 sm:p-4">TEL：075-963-6500 ／ FAX：0774-48-1282</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">事業内容</th><td class="p-3 sm:p-4">大型・精密金属機械部品加工、FA自動機・省力化装置の設計・製作・据付・保守、自社環境機器の開発販売</td></tr>
+              <tr><th class="p-3 sm:p-4 bg-surface-gray font-bold text-brand-primary">関連会社</th><td class="p-3 sm:p-4">SHIOGAISEIKI VIETNAM CO., LTD.（シオガイ精機ベトナム有限会社）<br />株式会社シューマン</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-4">アクセス</h2>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-surface-gray p-5 sm:p-6 flex flex-col md:flex-row gap-6 items-center">
+          <div class="w-full md:w-1/2"><SmartImage src="company-map.jpg" alt="アクセスマップ" width={600} height={360} bgHex="475569" class="rounded-xl w-full" /></div>
+          <div class="w-full md:w-1/2 space-y-2 text-sm">
+            <div class="font-bold text-brand-primary text-base">株式会社シオガイ精機 本社・工場</div>
+            <p class="text-ink-muted">〒613-0034 京都府久世郡久御山町佐山新開地30</p>
+            <p class="text-xs text-ink-muted leading-relaxed">第二京阪道路「久御山南IC」より車で約5分。京滋バイパス「久御山IC」より車で約8分。大型トラックの搬入出にも対応しております。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

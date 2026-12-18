@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const forces = [
+  { num: '01', en: 'TECHNOLOGY', title: '技術力', desc: '原点は卓越した技術力。超大型5面加工からミクロン単位の精密加工、FA装置の設計・制御まで、それがクラフトマンのプライドです。' },
+  { num: '02', en: 'RESPONSIVENESS', title: '対応力', desc: '作って終わりではありません。納入後のアフターフォローや既存機器のメンテナンス・改造まで、お客様の稼働を止めない一貫対応を行います。' },
+  { num: '03', en: 'PROBLEM SOLVING', title: '解決力', desc: '表面化している顕在課題だけでなく、現場ヒアリングを通じてお客様自身も気づいていない潜在課題を掘り起こし、根本から解決します。' },
+  { num: '04', en: 'EXPANSION', title: '展開力', desc: '納品をゴールにせず、次の生産性向上や海外展開・コスト削減に繋がる「改善の種」を継続的にご提案し、事業成長のパートナーとなります。' },
+];
+---
+
+<BaseLayout title="選ばれる理由（4つの力・3つの約束）" description="シオガイ精機が選ばれる理由：技術力・対応力・解決力・展開力の4つの力と、モノ作りへの3つの約束。">
+  <PageHeader pageKey="strength" enLabel="WHY SHIOGAI" title="選ばれる理由（4つの力・3つの約束）" lead="私たちが長年、大手半導体・自動車・文具メーカー様から選ばれ続ける理由は、設備の規模だけではない「姿勢と総合力」にあります。" crumbs={[{ label: '選ばれる理由' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-primary mb-8 text-center">シオガイ精機の「4つの力」</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {forces.map((f) => (
+            <div class="p-8 rounded-2xl border border-slate-200 bg-surface-gray hover:border-brand-secondary transition">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="font-en text-3xl font-black text-brand-accent">{f.num}</span>
+                <div>
+                  <div class="font-en text-[11px] font-bold tracking-widest text-brand-secondary">{f.en}</div>
+                  <h3 class="text-xl font-bold text-brand-primary">{f.title}</h3>
+                </div>
+              </div>
+              <p class="text-sm text-ink-main leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-brand-primary text-white rounded-3xl p-8 md:p-12">
+        <div class="text-center mb-10">
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-blue-300 uppercase mb-2">OUR PROMISE</p>
+          <h2 class="text-2xl md:text-3xl font-bold">モノ作りへの3つの約束</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-6">
+            <div class="font-en text-xs font-bold text-brand-accent mb-2">PROMISE 01</div>
+            <h3 class="text-lg font-bold mb-2">「聞く」ではなく「聴く」</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">仕様書の文字面だけでなく、現場の背景・本当の困りごとまで心を傾けて聴き取ることで、期待を超える提案を生み出します。</p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-6">
+            <div class="font-en text-xs font-bold text-brand-accent mb-2">PROMISE 02</div>
+            <h3 class="text-lg font-bold mb-2">常に挑戦を続ける</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">「できない理由」ではなく「どうすればできるか」を考える。難加工や前例のない自動化案件にも果敢に挑戦します。</p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-6">
+            <div class="font-en text-xs font-bold text-brand-accent mb-2">PROMISE 03</div>
+            <h3 class="text-lg font-bold mb-2">品質にこだわる</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">三次元測定機による客観的な数値保証と、職人の目による徹底的な検品で、国内外問わず揺るぎない品質をお届けします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import SmartImage from './SmartImage.astro';
+
+const feedUrl = import.meta.env.PUBLIC_INSTAGRAM_FEED_URL || '';
+const profileUrl = 'https://www.instagram.com/shiogai_seiki_co/';
+
+const fallbackItems = [
+  { img: 'ig-01.jpg', cap: '5面加工機稼働中' },
+  { img: 'ig-02.jpg', cap: 'ベトナム工場FAT' },
+  { img: 'ig-03.jpg', cap: '三次元測定検査' },
+  { img: 'ig-04.jpg', cap: '大型製缶溶接' },
+  { img: 'ig-05.jpg', cap: 'Shuman展示会' },
+  { img: 'ig-06.jpg', cap: '久御山工場朝礼' },
+];
+---
+
+<div>
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-accent uppercase mb-1">INSTAGRAM FEED</p>
+      <h2 class="text-2xl font-bold text-brand-primary">現場のいま</h2>
+    </div>
+    <a href={profileUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-en text-ink-muted hover:text-brand-secondary transition">@shiogai_seiki_co ↗</a>
+  </div>
+
+  <div id="instagram-feed-grid" class="grid grid-cols-3 gap-2.5">
+    {fallbackItems.map((item, idx) => (
+      <a
+        href={profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="aspect-square rounded-lg overflow-hidden relative group bg-slate-100 border border-slate-200 block"
+      >
+        <SmartImage
+          src={item.img}
+          alt={item.cap}
+          width={300}
+          height={300}
+          bgHex={idx % 2 === 0 ? '0F2A4A' : '1E4E8C'}
+          label={`IG 0${idx + 1}`}
+          class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+        />
+        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-end p-2">
+          <span class="text-[10px] text-white font-medium leading-tight">{item.cap}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+  <p class="text-[11px] text-ink-muted mt-3">
+    ※公式Instagram（@shiogai_seiki_co）の最新投稿を自動取得・表示します。
+  </p>
+</div>
+
+<script define:vars={{ feedUrl, profileUrl }}>
+  (function () {
+    if (!feedUrl) return;
+    const grid = document.getElementById('instagram-feed-grid');
+    if (!grid) return;
+
+    fetch(feedUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const posts = Array.isArray(data) ? data : data && Array.isArray(data.posts) ? data.posts : [];
+        if (posts.length === 0) return;
+
+        grid.innerHTML = posts
+          .slice(0, 6)
+          .map((post) => {
+            const imgUrl = post.mediaUrl || post.thumbnailUrl || post.image || '';
+            const caption = (post.caption || post.title || 'Instagram投稿').slice(0, 40);
+            const link = post.permalink || post.url || profileUrl;
+            return `
+              <a href="${link}" target="_blank" rel="noopener noreferrer" class="aspect-square rounded-lg overflow-hidden relative group bg-slate-100 border border-slate-200 block">
+                <img src="${imgUrl}" alt="${caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-end p-2">
+                  <span class="text-[10px] text-white font-medium leading-tight line-clamp-2">${caption}</span>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      })
+      .catch(() => {});
+  })();
+</script>

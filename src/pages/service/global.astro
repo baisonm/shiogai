@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SmartImage from '../../components/SmartImage.astro';
+---
+
+<BaseLayout title="海外展開・グローバル調達" description="SHIOGAISEIKI VIETNAM（シオガイ精機ベトナム）を拠点としたコストダウン・東南アジア現地据付のご案内。">
+  <PageHeader
+    pageKey="global"
+    enLabel="GLOBAL NETWORK"
+    title="海外展開・グローバル調達"
+    lead="日本品質 × ベトナム拠点（SHIOGAISEIKI VIETNAM）。グローバル最適生産で、コストと納期の常識を覆します。"
+    crumbs={[{ label: '事業案内', href: '/service/' }, { label: '海外展開・グローバル調達' }]}
+  />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-brand-secondary text-xs font-bold">SHIOGAISEIKI VIETNAM CO., LTD.</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-primary">日本とベトナムのハイブリッド生産で、<br />品質とコストを最適バランスに。</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            シオガイ精機ベトナムは単なる安価な下請け工場ではありません。日本本社と同じ品質管理基準・3D設計データ連携のもと、部品加工からFA装置の組立・デバッグ・東南アジア現地据付までを一貫して担う戦略拠点です。
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <SmartImage src="global-vietnam.jpg" alt="シオガイ精機ベトナム工場" width={800} height={450} bgHex="0F2A4A" class="rounded-2xl w-full shadow-md border border-slate-200" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+          <div class="font-en text-sm font-bold text-brand-accent mb-2">MERIT 01</div>
+          <h3 class="text-lg font-bold text-brand-primary mb-2">日本品質のまま大幅コストダウン</h3>
+          <p class="text-sm text-ink-muted">日本本社での精密検査・品質基準を適用しつつ、現地調達・加工を組み合わせることで20〜30%以上の原価低減を実現します。</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+          <div class="font-en text-sm font-bold text-brand-accent mb-2">MERIT 02</div>
+          <h3 class="text-lg font-bold text-brand-primary mb-2">東南アジア現地工場への直接据付</h3>
+          <p class="text-sm text-ink-muted">ベトナム・タイなど東南アジア各地の工場へ直接搬入・据付・保守対応が可能。日本からの輸送費や出張費を劇的に圧縮します。</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+          <div class="font-en text-sm font-bold text-brand-accent mb-2">MERIT 03</div>
+          <h3 class="text-lg font-bold text-brand-primary mb-2">日本本社が窓口でストレスゼロ</h3>
+          <p class="text-sm text-ink-muted">仕様打合せから品質保証、貿易手続きまで日本本社が責任をもって一括管理。言語や商習慣の壁を気にせずご発注いただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

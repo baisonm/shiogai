@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="個人情報保護方針" description="株式会社シオガイ精機の個人情報保護方針（プライバシーポリシー）をご案内します。">
+  <PageHeader pageKey="privacy" enLabel="PRIVACY POLICY" title="個人情報保護方針" crumbs={[{ label: '個人情報保護方針' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-sm text-ink-main leading-relaxed">
+      <p>株式会社シオガイ精機（以下「当社」といいます）は、お客様の個人情報の保護を重要な責務と認識し、個人情報の保護に関する法律および関連法令を遵守するとともに、以下の通り個人情報保護方針を定めます。</p>
+      <div class="space-y-2"><h2 class="text-lg font-bold text-brand-primary">1. 個人情報の利用目的</h2><p class="text-ink-muted">当社は、お見積り・ご相談・資料ダウンロード等において取得した個人情報を、ご依頼への回答・連絡、製品・サービスの提供、品質向上および安全管理のために利用いたします。</p></div>
+      <div class="space-y-2"><h2 class="text-lg font-bold text-brand-primary">2. 図面・技術情報の管理</h2><p class="text-ink-muted">お客様からお預かりした図面・CADデータ・仕様書等の技術情報は機密情報として厳重に管理し、目的外利用や無断の第三者提供は行いません。秘密保持契約（NDA）の締結にも対応いたします。</p></div>
+      <div class="space-y-2"><h2 class="text-lg font-bold text-brand-primary">3. お問い合わせ窓口</h2><p class="text-ink-muted">株式会社シオガイ精機<br />〒613-0034 京都府久世郡久御山町佐山新開地30<br />TEL：075-963-6500</p></div>
+    </div>
+  </section>
+</BaseLayout>

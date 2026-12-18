@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SmartImage from '../components/SmartImage.astro';
+import equipmentData from '../data/equipment.json';
+
+const categories = ['すべて', '門型・横中ぐり', '縦型MC・フライス', '研削・放電・ボール盤', '溶接機', '検査・測定機器'];
+---
+
+<BaseLayout title="設備紹介・品質管理" description="門型5面加工機・縦型マシニング・横中ぐり盤・CNC三次元測定機など、株式会社シオガイ精機の保有設備一覧をご紹介します。">
+  <PageHeader pageKey="equipment" enLabel="EQUIPMENT & QUALITY" title="設備紹介・品質管理" lead="超大型5面加工機から高精度CNC三次元測定機まで。加工から品質保証までを支える充実の生産設備をご紹介します。" crumbs={[{ label: '設備紹介・品質管理' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-6">主要設備ハイライト</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-surface-gray">
+            <SmartImage src="equip-gantry.jpg" alt="門型5面加工機" width={500} height={300} bgHex="0F2A4A" class="w-full h-36 object-cover" />
+            <div class="p-4"><div class="text-xs font-bold text-brand-accent">保有台数：5台</div><h3 class="font-bold text-brand-primary text-sm mt-1">門型5面加工機</h3><div class="font-en text-xs text-ink-muted mt-1">最大 5200×3000×1800mm</div></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-surface-gray">
+            <SmartImage src="equip-mc.jpg" alt="縦型マシニングセンタ" width={500} height={300} bgHex="1E4E8C" class="w-full h-36 object-cover" />
+            <div class="p-4"><div class="text-xs font-bold text-brand-accent">保有台数：18台</div><h3 class="font-bold text-brand-primary text-sm mt-1">縦型マシニングセンタ</h3><div class="font-en text-xs text-ink-muted mt-1">最大 1300×550×500mm</div></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-surface-gray">
+            <SmartImage src="equip-boring.jpg" alt="横中ぐり盤" width={500} height={300} bgHex="334155" class="w-full h-36 object-cover" />
+            <div class="p-4"><div class="text-xs font-bold text-brand-accent">保有台数：3台</div><h3 class="font-bold text-brand-primary text-sm mt-1">横中ぐり盤</h3><div class="font-en text-xs text-ink-muted mt-1">最大 3000×2000×1300mm</div></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 overflow-hidden bg-surface-gray">
+            <SmartImage src="equip-3d.jpg" alt="CNC三次元測定機" width={500} height={300} bgHex="0F2A4A" class="w-full h-36 object-cover" />
+            <div class="p-4"><div class="text-xs font-bold text-brand-accent">保有台数：2台</div><h3 class="font-bold text-brand-primary text-sm mt-1">CNC三次元測定機</h3><div class="font-en text-xs text-ink-muted mt-1">ミツトヨ CRYSTA-Apex</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <h2 class="text-2xl font-bold text-brand-primary">保有設備一覧</h2>
+          <a href="/download/" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-secondary text-brand-secondary hover:bg-blue-50 text-xs font-bold transition self-start">📄 設備一覧表（PDF）をダウンロード</a>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6" id="equip-filter-tabs">
+          {categories.map((cat, idx) => (
+            <button type="button" data-category={cat} class={`equip-tab px-3.5 py-2 rounded-lg text-xs font-bold transition ${idx === 0 ? 'bg-brand-primary text-white shadow' : 'bg-surface-gray text-ink-main hover:bg-slate-200'}`}>{cat}</button>
+          ))}
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-brand-primary text-white text-xs">
+              <tr><th class="p-4">カテゴリ</th><th class="p-4">メーカー</th><th class="p-4">型式・モデル</th><th class="p-4">仕様・最大加工能力（X×Y×Z）</th><th class="p-4 text-center">台数</th></tr>
+            </thead>
+            <tbody id="equip-table-body" class="divide-y divide-slate-200">
+              {equipmentData.map((e) => (
+                <tr data-category={e.category} class="equip-row hover:bg-surface-gray transition">
+                  <td class="p-4 text-xs font-bold text-brand-secondary whitespace-nowrap">{e.category}</td>
+                  <td class="p-4 whitespace-nowrap">{e.maker}</td>
+                  <td class="p-4 font-bold text-brand-primary">{e.model}</td>
+                  <td class="p-4 font-en text-xs sm:text-sm">{e.spec}</td>
+                  <td class="p-4 text-center font-bold">{e.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.equip-tab'));
+    const rows = Array.from(document.querySelectorAll('.equip-row'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-category') || 'すべて';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.className = active
+            ? 'equip-tab px-3.5 py-2 rounded-lg text-xs font-bold transition bg-brand-primary text-white shadow'
+            : 'equip-tab px-3.5 py-2 rounded-lg text-xs font-bold transition bg-surface-gray text-ink-main hover:bg-slate-200';
+        });
+        rows.forEach((row) => {
+          row.classList.toggle('hidden', cat !== 'すべて' && row.getAttribute('data-category') !== cat);
+        });
+      });
+    });
+  })();
+</script>

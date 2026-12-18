@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout title="金属機械部品加工（大型・精密）" description="最大5,200mmの超大型門型5面加工から精密部品加工、製缶溶接〜塗装まで一貫対応。">
+  <PageHeader
+    pageKey="machining"
+    enLabel="METAL MACHINING"
+    title="金属機械部品加工（大型・精密）"
+    lead="超大型フレームから高精度精密パーツまで、1個から量産まで一貫加工。装置メーカーならではの視点でVA/VE提案も行います。"
+    crumbs={[{ label: '事業案内', href: '/service/' }, { label: '金属機械部品加工' }]}
+  />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-8">シオガイ精機の部品加工 3つの強み</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+            <div class="font-en text-3xl font-extrabold text-brand-accent mb-2">01</div>
+            <h3 class="text-lg font-bold text-brand-primary mb-2">最大5,200×3,000mmの超大型対応</h3>
+            <p class="text-sm text-ink-muted">門型5面加工機を5台保有。大型半導体装置や搬送ラインのベースフレームなど、他社で断られる大物ワークも高精度に加工します。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+            <div class="font-en text-3xl font-extrabold text-brand-accent mb-2">02</div>
+            <h3 class="text-lg font-bold text-brand-primary mb-2">製缶・溶接〜塗装まで一元管理</h3>
+            <p class="text-sm text-ink-muted">材料手配・製缶溶接・歪み取り焼鈍・機械加工・表面処理・塗装まで窓口一本化。調達担当者様の手配工数とリードタイムを大幅削減します。</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface-gray border border-slate-200">
+            <div class="font-en text-3xl font-extrabold text-brand-accent mb-2">03</div>
+            <h3 class="text-lg font-bold text-brand-primary mb-2">組立性を考えたVA/VE提案</h3>
+            <p class="text-sm text-ink-muted">自社でFA装置を設計・組立しているからこそ分かる「機能上不要な過剰公差」や「加工しやすい構造変更」をご提案し、コストダウンに貢献します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-6">対応可能な加工種別・材質一覧</h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-surface-gray text-brand-primary border-b border-slate-200">
+              <tr>
+                <th class="p-3 sm:p-4 font-bold w-28 sm:w-1/4">区分</th>
+                <th class="p-3 sm:p-4 font-bold">対応内容・詳細</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 sm:p-4 font-bold bg-slate-50/50">対応加工種別</td>
+                <td class="p-3 sm:p-4">門型5面加工 ／ 縦型マシニング ／ 横中ぐり加工 ／ ワイヤー放電加工 ／ 平面研削 ／ TIG（アルゴン）・半自動溶接 ／ 製缶板金 ／ 表面処理・塗装</td>
+              </tr>
+              <tr>
+                <td class="p-3 sm:p-4 font-bold bg-slate-50/50">対応材質</td>
+                <td class="p-3 sm:p-4">鉄（SS400, S45C, S50C, SCM等） ／ アルミ（A5052, A2017, A7075等） ／ ステンレス（SUS304, SUS316等） ／ 銅・真鍮 ／ 樹脂（MCナイロン, POM, PEEK等）</td>
+              </tr>
+              <tr>
+                <td class="p-3 sm:p-4 font-bold bg-slate-50/50">対応ロット・図面形式</td>
+                <td class="p-3 sm:p-4">試作1個〜中量産まで対応 ／ 2D（PDF, DXF, DWG）・3D（STEP, IGES, Parasolid）各種データ対応</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href="/flow/#with-drawing" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-bold text-sm hover:bg-brand-secondary transition">図面ありのご発注フローを見る →</a>
+          <a href="/equipment/" class="px-6 py-3 rounded-xl border border-brand-primary text-brand-primary font-bold text-sm hover:bg-surface-gray transition">保有設備スペックを見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

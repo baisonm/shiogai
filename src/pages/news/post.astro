@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout title="「最新情報」記事投稿フォーム" description="スタッフ専用フォームから「最新情報」カテゴリの記事を投稿し、指定メールアドレスへ確認メールを配信します。" hideCta={true}>
+  <PageHeader pageKey="news" enLabel="NEWS POST FORM" title="「最新情報」記事投稿フォーム" lead="送信された内容は新着情報の「最新情報」カテゴリへ追加され、指定のメールアドレスへ確認メールを配信します。" crumbs={[{ label: 'お知らせ', href: '/news/' }, { label: '最新情報投稿' }]} />
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <form id="news-post-form" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-brand-primary leading-relaxed">
+          <strong>投稿カテゴリ：</strong>「最新情報」（新着情報の一カテゴリとして公開）<br />
+          ※ローカル環境ではKV未設定でもAPI応答を確認できます。本番環境で <code>NEWS_KV</code> または <code>GITHUB_TOKEN</code> を設定すると永続反映されます。
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><label for="np-passcode" class="block text-sm font-bold text-brand-primary mb-1.5">スタッフ投稿パスコード <span class="text-brand-accent text-xs">必須</span></label><input id="np-passcode" type="password" required placeholder="社内共有パスコードを入力" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+          <div><label for="np-date" class="block text-sm font-bold text-brand-primary mb-1.5">公開日付</label><input id="np-date" type="date" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><label for="np-author" class="block text-sm font-bold text-brand-primary mb-1.5">投稿担当者名 <span class="text-brand-accent text-xs">必須</span></label><input id="np-author" type="text" required placeholder="例：総務部 田中" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+          <div><label for="np-email" class="block text-sm font-bold text-brand-primary mb-1.5">確認メール受信アドレス <span class="text-brand-accent text-xs">必須</span></label><input id="np-email" type="email" required placeholder="staff@shiogai.co.jp" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        </div>
+        <div><label for="np-title" class="block text-sm font-bold text-brand-primary mb-1.5">記事タイトル <span class="text-brand-accent text-xs">必須</span></label><input id="np-title" type="text" required placeholder="例：冬季休業のお知らせ（12月29日〜1月4日）" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        <div><label for="np-body" class="block text-sm font-bold text-brand-primary mb-1.5">記事本文 <span class="text-brand-accent text-xs">必須</span></label><textarea id="np-body" rows="6" required placeholder="お知らせの詳細内容をご記入ください。" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary"></textarea></div>
+        <div id="np-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+        <button type="submit" id="np-submit-btn" class="w-full py-4 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-lg transition disabled:opacity-60">「最新情報」として記事を公開する</button>
+      </form>
+
+      <div id="np-complete" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm text-center fade-in">
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5 text-2xl font-bold">✓</div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-3">「最新情報」記事を投稿しました</h2>
+        <p class="text-sm text-ink-muted leading-relaxed mb-8">お知らせ一覧およびTOPページの「最新情報」カテゴリへ反映し、指定メールアドレス宛に投稿完了の確認メールを配信いたしました。</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/news/" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-bold text-sm hover:bg-brand-secondary transition">お知らせ一覧で確認する →</a>
+          <button type="button" onclick="window.location.reload()" class="px-6 py-3 rounded-xl border border-slate-300 text-ink-main font-bold text-sm hover:bg-surface-gray transition">続けて別の記事を投稿する</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('news-post-form');
+    const dateInput = document.getElementById('np-date');
+    const errBox = document.getElementById('np-error');
+    const submitBtn = document.getElementById('np-submit-btn');
+    const completeBox = document.getElementById('np-complete');
+    if (dateInput && !dateInput.value) {
+      const now = new Date();
+      dateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+      const payload = {
+        passcode: document.getElementById('np-passcode')?.value || '',
+        date: dateInput?.value || '',
+        authorName: document.getElementById('np-author')?.value || '',
+        authorEmail: document.getElementById('np-email')?.value || '',
+        title: document.getElementById('np-title')?.value || '',
+        body: document.getElementById('np-body')?.value || '',
+      };
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '投稿処理中...'; }
+      try {
+        const res = await fetch('/api/news-post', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '投稿に失敗しました。');
+        form.classList.add('hidden');
+        if (completeBox) completeBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        if (errBox) { errBox.textContent = err instanceof Error ? err.message : '通信エラーが発生しました。'; errBox.classList.remove('hidden'); }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '「最新情報」として記事を公開する'; }
+      }
+    });
+  })();
+</script>

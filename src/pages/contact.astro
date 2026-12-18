@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const types = [
+  { id: 'machining', label: '部品加工のお見積り（図面あり）' },
+  { id: 'fa', label: 'FA装置・自動機・課題解決のご相談（図面なし）' },
+  { id: 'original', label: '自社製品（Shuman・洗浄機）について' },
+  { id: 'recruit', label: '採用へのご応募・工場見学' },
+  { id: 'other', label: 'その他のお問い合わせ' },
+];
+---
+
+<BaseLayout title="お問い合わせ・お見積り" description="部品加工のお見積り（図面添付可）やFA装置・自動機のご相談はこちらから。通常1〜2営業日以内に担当者よりご連絡いたします。" hideCta={true}>
+  <PageHeader pageKey="contact" enLabel="CONTACT & ESTIMATE" title="お問い合わせ・お見積り" lead="図面データの添付送信や、自動化のご相談まで承っております。通常1〜2営業日以内に担当者よりご連絡いたします。" crumbs={[{ label: 'お問い合わせ・お見積り' }]} />
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <form id="contact-form" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <label class="block text-sm font-bold text-brand-primary mb-3">お問い合わせ種別 <span class="text-brand-accent text-xs ml-1">必須</span></label>
+          <div class="space-y-2.5">
+            {types.map((t, idx) => (
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-surface-gray transition">
+                <input type="radio" name="inquiryType" value={t.id} checked={idx === 0} class="w-4 h-4 text-brand-accent focus:ring-brand-accent" />
+                <span class="text-sm font-medium text-ink-main">{t.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><label for="contact-company" class="block text-sm font-bold text-brand-primary mb-1.5">貴社名</label><input id="contact-company" name="company" type="text" placeholder="例：株式会社〇〇製作所" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+          <div><label for="contact-name" class="block text-sm font-bold text-brand-primary mb-1.5">ご担当者名 <span class="text-brand-accent text-xs">必須</span></label><input id="contact-name" name="name" type="text" required placeholder="例：山田 太郎" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><label for="contact-email" class="block text-sm font-bold text-brand-primary mb-1.5">メールアドレス <span class="text-brand-accent text-xs">必須</span></label><input id="contact-email" name="email" type="email" required placeholder="name@example.co.jp" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+          <div><label for="contact-phone" class="block text-sm font-bold text-brand-primary mb-1.5">電話番号 <span class="text-brand-accent text-xs">必須</span></label><input id="contact-phone" name="phone" type="tel" required placeholder="075-000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        </div>
+        <div>
+          <label for="drawing-file" class="block text-sm font-bold text-brand-primary mb-1.5">図面・資料ファイル添付（任意）</label>
+          <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 bg-surface-gray text-center overflow-hidden">
+            <input type="file" id="drawing-file" name="drawingFile" accept=".pdf,.dxf,.dwg,.step,.stp,.iges,.igs,.zip,.jpg,.jpeg,.png" class="w-full max-w-full text-xs text-ink-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-primary file:text-white hover:file:bg-brand-secondary cursor-pointer" />
+            <p class="text-[11px] text-ink-muted mt-2">対応形式：PDF / DXF / STEP / ZIP / JPG（最大10MB）</p>
+          </div>
+        </div>
+        <div><label for="contact-message" class="block text-sm font-bold text-brand-primary mb-1.5">ご相談内容 <span class="text-brand-accent text-xs">必須</span></label><textarea id="contact-message" name="message" required rows="5" placeholder="加工材質・数量・希望納期や、自動化したい工程の概要などをご記入ください。" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary"></textarea></div>
+        <label class="flex items-center gap-2.5 text-xs text-ink-muted cursor-pointer"><input type="checkbox" required class="w-4 h-4 rounded border-slate-300" /><span><a href="/privacy/" target="_blank" class="underline text-brand-secondary">個人情報保護方針</a>に同意して送信します。</span></label>
+        <div id="contact-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+        <button type="submit" id="contact-submit-btn" class="w-full py-4 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-lg transition disabled:opacity-60">この内容で送信する</button>
+      </form>
+
+      <div id="contact-thanks" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm text-center fade-in">
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5 text-2xl font-bold">✓</div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-3">お問い合わせを受け付けました</h2>
+        <p class="text-sm text-ink-muted leading-relaxed mb-8">ご連絡いただきありがとうございます。ご入力いただいたメールアドレス宛に自動確認メールを配信いたしました。<br />内容を確認のうえ、担当者より1〜2営業日以内にご連絡いたします。</p>
+        <a href="/" class="inline-block px-6 py-3 rounded-xl bg-brand-primary text-white font-bold text-sm hover:bg-brand-secondary transition">TOPページへ戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const presetType = new URLSearchParams(window.location.search).get('type');
+    if (presetType) {
+      const radio = document.querySelector(`input[name="inquiryType"][value="${presetType}"]`);
+      if (radio) radio.checked = true;
+    }
+    const form = document.getElementById('contact-form');
+    const errBox = document.getElementById('contact-error');
+    const submitBtn = document.getElementById('contact-submit-btn');
+    const thanksBox = document.getElementById('contact-thanks');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+      const fileInput = document.getElementById('drawing-file');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (file && file.size > 10 * 1024 * 1024) {
+        if (errBox) { errBox.textContent = '添付ファイルは10MB以内にしてください。'; errBox.classList.remove('hidden'); }
+        return;
+      }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '送信中...'; }
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '送信に失敗しました。');
+        form.classList.add('hidden');
+        if (thanksBox) thanksBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        if (errBox) { errBox.textContent = err instanceof Error ? err.message : '通信エラーが発生しました。'; errBox.classList.remove('hidden'); }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'この内容で送信する'; }
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const staticNews = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const categories = ['すべて', '最新情報', '展示会情報', '現場レポート', '設備導入', '自社製品', 'お知らせ'];
+---
+
+<BaseLayout title="お知らせ（TOPICS）" description="株式会社シオガイ精機の展示会出展・設備導入・現場レポート・最新情報をお届けします。">
+  <PageHeader pageKey="news" enLabel="TOPICS & NEWS" title="お知らせ" lead="展示会出展・設備導入・現場の最新レポートをお届けします。メールフォームからの「最新情報」投稿も反映されます。" crumbs={[{ label: 'お知らせ' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 p-6 rounded-2xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold text-brand-secondary mb-1">スタッフ専用「最新情報」メールフォーム投稿</div>
+          <p class="text-xs text-ink-main">専用フォームから送信した記事は「最新情報」カテゴリとしてお知らせ一覧・TOPへ反映され、指定メールアドレスへ確認メールを配信します。</p>
+        </div>
+        <a href="/news/post/" class="shrink-0 px-4 py-2.5 rounded-lg bg-brand-secondary hover:bg-brand-primary text-white text-xs font-bold transition shadow">＋ 「最新情報」を投稿する</a>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        {categories.map((cat, idx) => (
+          <button type="button" data-category={cat} class={`news-cat-btn px-3.5 py-2 rounded-lg text-xs font-bold transition ${idx === 0 ? 'bg-brand-primary text-white shadow' : 'bg-surface-gray text-ink-main hover:bg-slate-200'}`}>{cat}</button>
+        ))}
+      </div>
+
+      <div id="dynamic-news-container" class="space-y-4 mb-4"></div>
+
+      <div id="static-news-container" class="space-y-4">
+        {staticNews.map((item) => (
+          <a href={`/news/${item.slug}/`} data-category={item.data.category} class="news-article-item block p-6 rounded-2xl border border-slate-200 bg-white hover:border-brand-secondary hover:shadow-sm transition group">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-en text-xs font-bold text-ink-muted">{item.data.date}</span>
+              <span class="px-2.5 py-0.5 rounded bg-blue-50 text-brand-secondary text-xs font-bold">{item.data.category}</span>
+              <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">{item.data.source}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-brand-primary mb-2 group-hover:text-brand-secondary transition">{item.data.title}</h2>
+            {item.data.excerpt && <p class="text-sm text-ink-muted leading-relaxed">{item.data.excerpt}</p>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.news-cat-btn'));
+    const dynContainer = document.getElementById('dynamic-news-container');
+    let activeCategory = 'すべて';
+    function applyFilter() {
+      document.querySelectorAll('.news-article-item').forEach((el) => {
+        el.classList.toggle('hidden', activeCategory !== 'すべて' && el.getAttribute('data-category') !== activeCategory);
+      });
+    }
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.getAttribute('data-category') || 'すべて';
+        tabs.forEach((t) => {
+          t.className = t === tab
+            ? 'news-cat-btn px-3.5 py-2 rounded-lg text-xs font-bold transition bg-brand-primary text-white shadow'
+            : 'news-cat-btn px-3.5 py-2 rounded-lg text-xs font-bold transition bg-surface-gray text-ink-main hover:bg-slate-200';
+        });
+        applyFilter();
+      });
+    });
+    fetch('/api/news-feed')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!dynContainer || !data || !Array.isArray(data.posts) || data.posts.length === 0) return;
+        dynContainer.innerHTML = data.posts
+          .map(
+            (post) => `<div data-category="最新情報" class="news-article-item p-6 rounded-2xl border border-amber-300 bg-amber-50/40"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="font-en text-xs font-bold text-ink-muted">${post.date || ''}</span><span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">最新情報</span><span class="px-2.5 py-0.5 rounded bg-white text-slate-600 text-[11px]">${post.source || 'メールフォーム投稿'}</span></div><h2 class="text-base sm:text-lg font-bold text-brand-primary mb-2">${post.title}</h2><p class="text-sm text-ink-muted leading-relaxed whitespace-pre-line">${post.body || ''}</p></div>`
+          )
+          .join('');
+        applyFilter();
+      })
+      .catch(() => {});
+  })();
+</script>

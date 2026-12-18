@@ -1,0 +1,72 @@
+[
+  {
+    "category": "門型・横中ぐり",
+    "maker": "SNK（新日本工機）",
+    "model": "RB-5M 門型5面加工機",
+    "spec": "X5200 × Y3000 × Z1800 mm",
+    "count": "2台"
+  },
+  {
+    "category": "門型・横中ぐり",
+    "maker": "オークマ",
+    "model": "MCR-A5C 門型5面加工機",
+    "spec": "X4000 × Y2500 × Z1500 mm",
+    "count": "3台"
+  },
+  {
+    "category": "門型・横中ぐり",
+    "maker": "東芝機械（芝浦機械）",
+    "model": "BTD-13FR22 横中ぐり盤",
+    "spec": "X3000 × Y2000 × Z1300 mm",
+    "count": "3台"
+  },
+  {
+    "category": "縦型MC・フライス",
+    "maker": "オークマ",
+    "model": "MB-56VA / MB-66VA 縦型MC",
+    "spec": "最大 X1300 × Y660 × Z600 mm",
+    "count": "10台"
+  },
+  {
+    "category": "縦型MC・フライス",
+    "maker": "牧野フライス製作所",
+    "model": "V56i / F5 高速縦型MC",
+    "spec": "最大 X900 × Y500 × Z450 mm",
+    "count": "8台"
+  },
+  {
+    "category": "研削・放電・ボール盤",
+    "maker": "岡本工作機械製作所",
+    "model": "PSG-157DX 平面研削盤",
+    "spec": "1500 × 700 mm",
+    "count": "2台"
+  },
+  {
+    "category": "研削・放電・ボール盤",
+    "maker": "ソディック",
+    "model": "AL600G ワイヤー放電加工機",
+    "spec": "X600 × Y400 × Z350 mm",
+    "count": "2台"
+  },
+  {
+    "category": "溶接機",
+    "maker": "ダイヘン / パナソニック",
+    "model": "TIG・半自動デジタル溶接機",
+    "spec": "鉄・SUS・アルミ大型製缶対応",
+    "count": "8台"
+  },
+  {
+    "category": "検査・測定機器",
+    "maker": "ミツトヨ",
+    "model": "CRYSTA-Apex S9108 三次元測定機",
+    "spec": "X900 × Y1000 × Z800 mm",
+    "count": "2台"
+  },
+  {
+    "category": "検査・測定機器",
+    "maker": "キーエンス",
+    "model": "IM-8000 画像寸法測定器",
+    "spec": "ワンクリック高精度自動計測",
+    "count": "1台"
+  }
+]

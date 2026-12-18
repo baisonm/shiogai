@@ -1,0 +1,65 @@
+---
+const RECRUIT_URL = 'https://shiogai-recruit.site/';
+---
+
+<footer class="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="block text-left focus:outline-none" aria-label="株式会社シオガイ精機 TOPへ">
+          <img
+            src="/img/logo_white.png"
+            alt="株式会社シオガイ精機 SHIOGAI SEIKI CO., LTD."
+            class="h-8 sm:h-9 w-auto max-w-[230px] object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/220x44/0F172A/FFFFFF?text=SHIOGAI+SEIKI';"
+          />
+        </a>
+        <p class="text-xs leading-relaxed text-slate-400">
+          〒613-0034 京都府久世郡久御山町佐山新開地30<br />
+          TEL：075-963-6500 ／ FAX：0774-48-1282<br />
+          関連会社：シオガイ精機ベトナム有限会社 ／ 株式会社シューマン
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          <a href="https://www.instagram.com/shiogai_seiki_co/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Instagram</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">YouTube</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">Facebook</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-2.5 text-sm">
+        <div class="text-white font-bold mb-3">事業案内</div>
+        <a href="/service/" class="block hover:text-white transition text-xs">事業案内トップ</a>
+        <a href="/service/machining/" class="block hover:text-white transition text-xs">金属機械部品加工</a>
+        <a href="/service/fa-automation/" class="block hover:text-white transition text-xs">FA装置・自動機 設計製造</a>
+        <a href="/service/global/" class="block hover:text-white transition text-xs">海外展開・グローバル調達</a>
+        <a href="/original/" class="block hover:text-white transition text-xs">自社開発製品（Shuman・洗浄機）</a>
+      </div>
+
+      <div class="lg:col-span-3 space-y-2.5 text-sm">
+        <div class="text-white font-bold mb-3">技術・実績・フロー</div>
+        <a href="/strength/" class="block hover:text-white transition text-xs">選ばれる理由（4つの力・3つの約束）</a>
+        <a href="/equipment/" class="block hover:text-white transition text-xs">設備紹介・品質管理</a>
+        <a href="/solutions/" class="block hover:text-white transition text-xs">困難解決メソッド（課題解決事例）</a>
+        <a href="/products/" class="block hover:text-white transition text-xs">製品・加工事例</a>
+        <a href="/flow/" class="block hover:text-white transition text-xs">ご発注から納品までの流れ</a>
+      </div>
+
+      <div class="lg:col-span-2 space-y-2.5 text-sm">
+        <div class="text-white font-bold mb-3">企業・採用</div>
+        <a href="/company/" class="block hover:text-white transition text-xs">企業情報・アクセス</a>
+        <a href="/news/" class="block hover:text-white transition text-xs">お知らせ（TOPICS）</a>
+        <a href={RECRUIT_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-white transition text-xs">
+          <span>採用情報</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="/download/" class="block hover:text-white transition text-xs">資料ダウンロード</a>
+        <a href="/contact/" class="block hover:text-white transition text-xs">お問い合わせ・お見積り</a>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>&copy; 2026 SHIOGAI SEIKI CO., LTD. All Rights Reserved.</div>
+      <a href="/privacy/" class="hover:text-slate-300 transition">個人情報保護方針</a>
+    </div>
+  </div>
+</footer>

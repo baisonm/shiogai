@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import CommonCta from '../components/CommonCta.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  hideCta?: boolean;
+}
+
+const {
+  title,
+  description = '株式会社シオガイ精機は、大型門型5面加工・精密金属機械部品加工からFA自動機・省力化装置の設計製造、ベトナム拠点でのグローバル展開まで一貫対応いたします。',
+  hideCta = false,
+} = Astro.props;
+
+const fullTitle = title.includes('シオガイ精機') ? title : `${title}｜株式会社シオガイ精機`;
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-ink-main antialiased selection:bg-brand-secondary selection:text-white flex flex-col min-h-screen">
+    <Header />
+
+    <main id="app-main" class="flex-grow fade-in">
+      <slot />
+    </main>
+
+    {!hideCta && <CommonCta />}
+
+    <Footer />
+
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in">
+        <div class="sticky top-0 bg-white/95 backdrop-blur px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-2 z-10">
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-brand-primary pr-2 break-words">詳細</h3>
+          <button type="button" id="modal-close-btn" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 shrink-0" aria-label="閉じる">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="p-4 sm:p-6"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm px-4 sm:px-5 py-3.5 rounded-xl shadow-xl border border-slate-700 sm:max-w-md fade-in break-words" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (function () {
+        function initScrollReveal() {
+          const targets = document.querySelectorAll(
+            '#app-main h1, #app-main h2, #app-main h3, #app-main p, #app-main img:not([aria-hidden="true"]), #common-cta h2, #common-cta p'
+          );
+
+          targets.forEach((el) => {
+            el.classList.add('reveal-item');
+            if (el.tagName === 'IMG') {
+              el.classList.add('reveal-image');
+            }
+          });
+
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries, obs) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08, rootMargin: '0px 0px -120px 0px' }
+            );
+            targets.forEach((el) => observer.observe(el));
+          } else {
+            targets.forEach((el) => el.classList.add('is-visible'));
+          }
+        }
+
+        window.showToast = function (msg) {
+          const toast = document.getElementById('toast');
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.remove('hidden');
+          clearTimeout(window.__toastTimer);
+          window.__toastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 3600);
+        };
+
+        window.openDetailModal = function (title, bodyHtml) {
+          const modal = document.getElementById('detail-modal');
+          const titleEl = document.getElementById('modal-title');
+          const bodyEl = document.getElementById('modal-body');
+          if (!modal || !titleEl || !bodyEl) return;
+          titleEl.textContent = title;
+          bodyEl.innerHTML = bodyHtml;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        };
+
+        window.closeDetailModal = function () {
+          const modal = document.getElementById('detail-modal');
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+          initScrollReveal();
+
+          const closeBtn = document.getElementById('modal-close-btn');
+          const modal = document.getElementById('detail-modal');
+          if (closeBtn) closeBtn.addEventListener('click', window.closeDetailModal);
+          if (modal) {
+            modal.addEventListener('click', (e) => {
+              if (e.target === modal) window.closeDetailModal();
+            });
+          }
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.closeDetailModal();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

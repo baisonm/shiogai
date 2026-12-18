@@ -1,0 +1,66 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  pageKey: string;
+  enLabel: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+}
+
+const { pageKey, enLabel, title, lead = '', crumbs = [] } = Astro.props;
+
+const PAGE_HEADER_BG_MAP: Record<string, string> = {
+  service: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1600&q=80',
+  machining: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80',
+  fa: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1600&q=80',
+  global: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80',
+  strength: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1600&q=80',
+  equipment: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=80',
+  solutions: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80',
+  products: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1600&q=80',
+  original: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80',
+  flow: 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1600&q=80',
+  company: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
+  news: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80',
+  contact: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1600&q=80',
+  download: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=80',
+  privacy: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
+};
+
+const fallbackBg = PAGE_HEADER_BG_MAP[pageKey] || PAGE_HEADER_BG_MAP.service;
+---
+
+<section class="bg-brand-primary text-white py-14 md:py-20 relative overflow-hidden">
+  <img
+    src={`/img/header-${pageKey}.jpg`}
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+    onerror={`if(this.dataset.triedSample!=='1'){this.dataset.triedSample='1';this.src='${fallbackBg}';}else{this.style.display='none';}`}
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-[#0F2A4A]/92 via-[#0F2A4A]/85 to-[#1E4E8C]/78"></div>
+  <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <nav class="flex flex-wrap items-center gap-2 text-xs text-blue-200 mb-4" aria-label="パンくずリスト">
+      <a href="/" class="hover:text-white">TOP</a>
+      {crumbs.map((c) => (
+        <>
+          <span>/</span>
+          {c.href ? (
+            <a href={c.href} class="hover:text-white">{c.label}</a>
+          ) : (
+            <span class="text-white font-medium">{c.label}</span>
+          )}
+        </>
+      ))}
+    </nav>
+    <p class="font-en text-xs font-bold tracking-[0.2em] text-blue-300 uppercase mb-2">{enLabel}</p>
+    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">{title}</h1>
+    {lead && <p class="text-sm sm:text-base text-blue-100 mt-4 max-w-3xl leading-relaxed">{lead}</p>}
+  </div>
+</section>

@@ -1,0 +1,607 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SmartImage from '../components/SmartImage.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import YouTubeFeed from '../components/YouTubeFeed.astro';
+import productsData from '../data/products.json';
+
+const RECRUIT_URL = 'https://shiogai-recruit.site/';
+
+const allSolutions = (await getCollection('solutions')).sort(
+  (a, b) => (a.data.order ?? 10) - (b.data.order ?? 10)
+);
+const topSolutions = allSolutions.slice(0, 3);
+
+const allNews = (await getCollection('news')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+const topNews = allNews.slice(0, 4);
+
+const challengeTags = [
+  '作業を自動化・省力化したい',
+  '生産コストを大幅削減したい',
+  '大型・難加工部品を任せたい',
+  '海外工場へ設備を導入したい',
+];
+
+const productCategories = [
+  'すべて',
+  'アルミニウム',
+  '鉄鋼',
+  'ステンレス',
+  '海外加工品',
+  '組立製品',
+  '設計製作品',
+];
+---
+
+<BaseLayout title="株式会社シオガイ精機｜金属機械部品加工・FA自動機設計製造">
+  <!-- Section 01: ファーストビュー -->
+  <section class="relative bg-brand-primary text-white overflow-hidden">
+    <SmartImage
+      src="hero-bg.jpg"
+      alt=""
+      ariaHidden={true}
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0F2A4A]/94 via-[#0F2A4A]/86 to-[#1E4E8C]/76"></div>
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#60A5FA 1.2px, transparent 1.2px); background-size: 28px 28px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-en font-semibold tracking-wider text-blue-200">
+            <span class="w-2 h-2 rounded-full bg-brand-logoBlue ring-2 ring-white/40"></span>
+            PRECISION MACHINING &amp; FA AUTOMATION
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.2] tracking-tight">
+            不可能を可能にする、<br />一貫モノづくり力。
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            超大型5面加工から精密部品、FA自動機の設計・組立・海外現地据付まで。<br class="hidden sm:inline" />
+            図面1枚の部品加工から、図面のない課題解決までワンストップでお応えします。
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="/contact/?type=machining" class="px-6 py-4 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+              <span>図面あり：部品加工のお見積り</span>
+              <span>→</span>
+            </a>
+            <a href="/contact/?type=fa" class="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm sm:text-base backdrop-blur transition flex items-center justify-center gap-2">
+              <span>図面なし：FA装置・自動化の相談</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-slate-800">
+            <SmartImage src="hero-factory.jpg" alt="シオガイ精機 大型5面加工機・FA自動機製造" width={800} height={600} bgHex="1E3A5F" class="w-full h-72 sm:h-80 object-cover opacity-90" />
+            <div class="p-4 sm:p-5 bg-slate-900/90 backdrop-blur border-t border-white/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs text-blue-300 font-bold">京都・久御山 本社工場 ／ ベトナム拠点</div>
+                <div class="text-xs sm:text-sm font-bold text-white mt-0.5">企画設計・溶接・大型加工・組立・据付を一貫対応</div>
+              </div>
+              <a href="/service/" class="shrink-0 text-xs font-bold text-white bg-brand-accent hover:bg-brand-accentHover px-3 py-1.5 rounded-lg transition">事業案内</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Trust Bar -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:divide-x divide-slate-200">
+        <div class="text-center px-1 sm:px-2">
+          <div class="text-[11px] sm:text-xs font-bold text-ink-muted mb-1">最大門型5面加工サイズ</div>
+          <div class="font-en text-lg sm:text-2xl lg:text-3xl font-extrabold text-brand-primary tracking-tight break-words">5,200×3,000<span class="text-xs sm:text-sm font-bold ml-0.5">mm</span></div>
+          <div class="text-[11px] text-brand-secondary font-medium mt-1">門型5面加工機 5台保有</div>
+        </div>
+        <div class="text-center px-1 sm:px-2">
+          <div class="text-[11px] sm:text-xs font-bold text-ink-muted mb-1">主要加工・検査設備</div>
+          <div class="font-en text-lg sm:text-2xl lg:text-3xl font-extrabold text-brand-primary tracking-tight">30+<span class="text-xs sm:text-sm font-bold ml-0.5">台</span></div>
+          <div class="text-[11px] text-brand-secondary font-medium mt-1">縦型MC18台・三次元測定機2台</div>
+        </div>
+        <div class="text-center px-1 sm:px-2">
+          <div class="text-[11px] sm:text-xs font-bold text-ink-muted mb-1">企画〜設計・加工・据付</div>
+          <div class="font-en text-lg sm:text-2xl lg:text-3xl font-extrabold text-brand-accent tracking-tight">ALL自社</div>
+          <div class="text-[11px] text-ink-muted font-medium mt-1">部分依頼も一括丸投げも対応</div>
+        </div>
+        <div class="text-center px-1 sm:px-2">
+          <div class="text-[11px] sm:text-xs font-bold text-ink-muted mb-1">グローバル生産・据付網</div>
+          <div class="font-en text-lg sm:text-2xl lg:text-3xl font-extrabold text-brand-primary tracking-tight">日本 × 越</div>
+          <div class="text-[11px] text-brand-secondary font-medium mt-1">ベトナム拠点で原価低減・現地据付</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: 2大コア事業 -->
+  <section class="py-16 md:py-24 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-2 inline-flex items-center gap-2"><span class="w-4 h-0.5 bg-brand-logoBlue"></span>CORE SERVICES</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-brand-primary">シオガイ精機の2大コア事業</h2>
+        <p class="text-sm text-ink-muted mt-3">部品1個の精密加工から、FA自動機・省力化ラインの設計製作まで、お客様のニーズに合わせて最適な体制をご提案します。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:border-brand-secondary transition flex flex-col justify-between group">
+          <div>
+            <div class="relative overflow-hidden">
+              <SmartImage src="service-machining.jpg" alt="金属機械部品加工" width={800} height={420} bgHex="0F2A4A" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-primary text-white text-xs font-bold">部品調達・設計ご担当者様へ</span>
+            </div>
+            <div class="p-6 md:p-8">
+              <div class="font-en text-xs font-bold text-brand-secondary tracking-wider mb-1">METAL MACHINING</div>
+              <h3 class="text-xl md:text-2xl font-bold text-brand-primary mb-3">金属機械部品加工（大型・精密）</h3>
+              <p class="text-sm text-ink-muted leading-relaxed mb-5">大型フレームの製缶溶接・5面加工から、アルミ・ステンレス・鉄・樹脂の精密パーツ加工まで。装置メーカーならではの視点でVA/VE（コストダウン）提案も行います。</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#門型5面加工(5200mm)</span>
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#マシニング・横中ぐり</span>
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#製缶・溶接〜塗装一貫</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 md:px-8 pb-6">
+            <a href="/service/machining/" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <span>金属部品加工の詳細を見る</span><span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:border-brand-secondary transition flex flex-col justify-between group">
+          <div>
+            <div class="relative overflow-hidden">
+              <SmartImage src="service-fa.jpg" alt="FA装置・自動機製造" width={800} height={420} bgHex="1E4E8C" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-accent text-white text-xs font-bold">生産技術・工場ご担当者様へ</span>
+            </div>
+            <div class="p-6 md:p-8">
+              <div class="font-en text-xs font-bold text-brand-secondary tracking-wider mb-1">FA AUTOMATION</div>
+              <h3 class="text-xl md:text-2xl font-bold text-brand-primary mb-3">FA装置・自動機の設計製造</h3>
+              <p class="text-sm text-ink-muted leading-relaxed mb-5">「人手不足を解消したい」「タクトタイムを短縮したい」といった課題に対し、構想・機械電気設計・部品加工・組立・デバッグ・現地据付まで完全オーダーメイドで製造します。</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#省力化・自動組立機</span>
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#噴霧塗装・検査装置</span>
+                <span class="px-2.5 py-1 rounded bg-surface-gray text-xs font-medium text-ink-main">#図面なし構想相談OK</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 md:px-8 pb-6">
+            <a href="/service/fa-automation/" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <span>FA装置製造の詳細を見る</span><span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-brand-primary text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-brand-accent text-white text-[11px] font-bold">GLOBAL</span>
+            <span class="font-en text-xs font-bold text-blue-200 tracking-wider">SHIOGAISEIKI VIETNAM</span>
+          </div>
+          <h3 class="text-base sm:text-lg md:text-xl font-bold">日本品質 × ベトナム拠点で、大幅コストダウンと現地据付を実現</h3>
+          <p class="text-xs sm:text-sm text-blue-100">設計・部品加工・組立から東南アジア現地工場への据付までALLベトナム生産にも対応します。</p>
+        </div>
+        <a href="/service/global/" class="shrink-0 w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-white text-brand-primary hover:bg-blue-50 font-bold text-sm transition">海外展開を見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: 困難解決メソッド -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-2">SOLUTIONS</p>
+          <h2 class="text-2xl md:text-4xl font-bold text-brand-primary">課題から探す「困難解決メソッド」</h2>
+          <p class="text-sm text-ink-muted mt-2">お客様ごとに異なる現場のお悩みを、シオガイ精機はどのように解決したのか。実際の事例をご紹介します。</p>
+        </div>
+        <a href="/solutions/" class="text-sm font-bold text-brand-secondary hover:text-brand-primary flex items-center gap-1 shrink-0">すべての解決事例を見る →</a>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        {challengeTags.map((tag) => (
+          <a href={`/solutions/?tag=${encodeURIComponent(tag)}`} class="px-4 py-2 rounded-full border border-slate-200 bg-surface-gray hover:border-brand-secondary hover:bg-blue-50 text-xs sm:text-sm font-medium text-ink-main transition"># {tag}</a>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {topSolutions.map((sol) => (
+          <a href={`/solutions/${sol.slug}/`} class="rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-secondary hover:shadow-lg transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-blue-50 text-brand-secondary text-xs font-bold">{sol.data.client}</span>
+              </div>
+              <h3 class="text-base font-bold text-brand-primary leading-snug mb-3 group-hover:text-brand-secondary transition">{sol.data.title}</h3>
+              <p class="text-xs text-ink-muted leading-relaxed mb-4">{sol.data.summary}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-accent">
+              <span>Before / After 詳細を見る</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 05: 製品・加工事例 -->
+  <section class="py-16 md:py-24 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-2">PRODUCTS &amp; WORKS</p>
+          <h2 class="text-2xl md:text-4xl font-bold text-brand-primary">製品・加工事例</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="home-product-tabs">
+          {productCategories.map((cat, idx) => (
+            <button type="button" data-category={cat} class={`home-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${idx === 0 ? 'bg-brand-primary text-white' : 'bg-white border border-slate-200 text-ink-main hover:border-brand-secondary'}`}>
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="home-products-grid" class="home-products-carousel flex overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {productsData.slice(0, 8).map((p) => (
+          <button type="button" data-product-id={p.id} class="home-prod-card shrink-0 w-[82%] sm:w-auto snap-start text-left cursor-pointer bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-brand-secondary hover:shadow-md transition group flex flex-col">
+            <div class="relative overflow-hidden bg-slate-100 w-full">
+              <SmartImage src={p.img} alt={p.name} width={600} height={400} bgHex={p.color} label={p.name} class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-brand-primary/90 text-white text-[11px] font-bold">{p.category}</span>
+            </div>
+            <div class="p-4 flex-grow flex flex-col justify-between w-full">
+              <div>
+                <h3 class="text-sm font-bold text-brand-primary leading-snug mb-1.5 group-hover:text-brand-secondary">{p.name}</h3>
+                {p.size && <div class="font-en text-[11px] text-ink-muted">{p.size}</div>}
+                {p.material && <div class="text-[11px] text-ink-muted mt-0.5">材質：{p.material}</div>}
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-brand-secondary">
+                <span>スペック詳細</span><span>→</span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/products/" class="inline-block px-8 py-3.5 rounded-xl bg-white border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-bold text-sm transition">
+          製品事例一覧をもっと見る（全{productsData.length}件） →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 06: 設備・品質管理 & 選ばれる理由 -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <SmartImage src="equipment-cmm.jpg" alt="設備・品質管理" width={800} height={480} bgHex="0F2A4A" class="rounded-2xl w-full shadow-md border border-slate-200" />
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase">EQUIPMENT &amp; QUALITY</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-primary leading-snug">大型設備と三次元測定機による、<br />妥協なき品質保証体制。</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">門型5面加工機5台・縦型マシニング18台・横中ぐり盤3台に加え、ミツトヨ製CNC三次元測定機を2台完備。超大型ワークからミクロン単位の精密部品まで、確かな数値で品質を保証します。</p>
+          <div class="pt-2">
+            <a href="/equipment/" class="inline-block px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-bold text-sm transition">設備一覧・品質管理を見る →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 space-y-4">
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase">OUR STRENGTH</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-primary leading-snug">「聞く」ではなく「聴く」。<br />4つの力と3つの約束。</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">「技術力」「対応力」「解決力」「展開力」の4つの強みと、お客様の本当の課題に耳を傾ける姿勢で、納品後のメンテナンスや次の改善提案まで末永く伴走いたします。</p>
+          <div class="pt-2">
+            <a href="/strength/" class="inline-block px-6 py-3 rounded-xl border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white font-bold text-sm transition">選ばれる理由を見る →</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <SmartImage src="strength-craft.jpg" alt="4つの力・3つの約束" width={800} height={480} bgHex="1E4E8C" class="rounded-2xl w-full shadow-md border border-slate-200" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 07: 自社開発製品 -->
+  <section class="py-16 bg-surface-gray border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-2">ORIGINAL PRODUCTS</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-primary">自社開発製品のご紹介</h2>
+        <p class="text-sm text-ink-muted mt-2">お客様の課題解決から生まれた、シオガイ精機独自の環境・産業機器ブランドです。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row gap-5 items-center">
+          <SmartImage src="product-shuman.jpg" alt="脱臭機Shuman" width={320} height={240} bgHex="0F2A4A" class="w-full sm:w-40 h-32 object-cover rounded-xl shrink-0" />
+          <div class="min-w-0 text-center sm:text-left">
+            <span class="text-xs font-bold text-brand-accent">独自ブランド</span>
+            <h3 class="text-lg font-bold text-brand-primary mb-1">脱臭機「Shuman（シューマン）」</h3>
+            <p class="text-xs text-ink-muted leading-relaxed mb-3">特殊フィルターにより、一般的な活性炭では取れない工場臭・生活臭も強力に脱臭。</p>
+            <a href="/original/" class="text-xs font-bold text-brand-secondary hover:underline">詳細・公式サイト案内 →</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row gap-5 items-center">
+          <SmartImage src="product-washer.jpg" alt="自社開発洗浄機" width={320} height={240} bgHex="1E4E8C" class="w-full sm:w-40 h-32 object-cover rounded-xl shrink-0" />
+          <div class="min-w-0 text-center sm:text-left">
+            <span class="text-xs font-bold text-brand-accent">産業用環境機器</span>
+            <h3 class="text-lg font-bold text-brand-primary mb-1">独自開発「高効率洗浄機」</h3>
+            <p class="text-xs text-ink-muted leading-relaxed mb-3">製造現場のリアルな声から生まれた高効率洗浄システム。省エネ・洗浄品質向上に貢献します。</p>
+            <a href="/original/" class="text-xs font-bold text-brand-secondary hover:underline">詳細を見る →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 07.5: 関連サービス -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-3">
+        <div>
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-1">GROUP &amp; RELATED SERVICES</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-primary">関連サービス・専門サイト</h2>
+        </div>
+        <p class="text-xs text-ink-muted">シオガイ精機グループが展開する専門ブランド・拠点サービスのご案内です。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-slate-200 bg-surface-gray overflow-hidden hover:border-brand-secondary hover:shadow-md transition flex flex-col group">
+          <div class="relative h-40 overflow-hidden bg-slate-900">
+            <SmartImage src="product-shuman.jpg" alt="脱臭機ブランド Shuman" width={600} height={360} bgHex="0F2A4A" label="Shuman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-brand-accent text-white text-[10px] font-bold">脱臭・空気環境</span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-brand-primary mb-2">脱臭機ブランド「Shuman」</h3>
+              <p class="text-xs text-ink-muted leading-relaxed mb-4">工場の切削油・塗装臭から介護・医療・ご家庭のニオイまで。独自開発の特殊フィルターで強力に分解脱臭する専門ブランドサイトです。</p>
+            </div>
+            <a href="https://www.shuman.co.jp/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-primary text-brand-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <span>Shuman 公式サイトを見る</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-surface-gray overflow-hidden hover:border-brand-secondary hover:shadow-md transition flex flex-col group">
+          <div class="relative h-40 overflow-hidden bg-slate-900">
+            <SmartImage src="global-vietnam.jpg" alt="シオガイ精機ベトナム" width={600} height={360} bgHex="1E4E8C" label="VIETNAM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-brand-primary text-white text-[10px] font-bold">海外製造・調達</span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-brand-primary mb-2">SHIOGAISEIKI VIETNAM</h3>
+              <p class="text-xs text-ink-muted leading-relaxed mb-4">日本品質基準の部品加工・FA装置組立から東南アジア現地工場への直接据付・保守までを一貫提供するグローバル拠点サービスです。</p>
+            </div>
+            <a href="/service/global/" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-primary text-brand-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <span>ベトナム拠点サービスを見る</span><span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-surface-gray overflow-hidden hover:border-brand-secondary hover:shadow-md transition flex flex-col group">
+          <div class="relative h-40 overflow-hidden bg-slate-900">
+            <SmartImage src="product-washer.jpg" alt="洗浄機・工場環境改善サービス" width={600} height={360} bgHex="334155" label="CLEANING" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-brand-secondary text-white text-[10px] font-bold">洗浄・環境改善</span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-brand-primary mb-2">洗浄・工場環境改善ソリューション</h3>
+              <p class="text-xs text-ink-muted leading-relaxed mb-4">独自開発の高効率洗浄機をはじめ、製造ラインの脱脂・切粉除去・作業環境改善をワーク仕様に合わせてオーダーメイドでご提案します。</p>
+            </div>
+            <a href="/original/" class="w-full py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-primary text-brand-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <span>洗浄機・製品詳細を見る</span><span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 08: お知らせ & Instagram & YouTube -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <p class="font-en text-xs font-bold tracking-[0.2em] text-brand-secondary uppercase mb-1">TOPICS</p>
+              <h2 class="text-2xl font-bold text-brand-primary">お知らせ</h2>
+            </div>
+            <a href="/news/" class="text-xs font-bold text-brand-secondary hover:underline">一覧を見る →</a>
+          </div>
+          <div id="home-news-list" class="divide-y divide-slate-200 border-t border-b border-slate-200">
+            {topNews.map((n) => (
+              <a href={`/news/${n.slug}/`} class="block py-4 hover:bg-surface-gray px-2 rounded transition">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="font-en text-xs font-semibold text-ink-muted">{n.data.date}</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-brand-secondary text-[10px] font-bold">{n.data.category}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px]">{n.data.source}</span>
+                </div>
+                <div class="text-sm font-medium text-ink-main hover:text-brand-secondary">{n.data.title}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <InstagramFeed />
+        </div>
+      </div>
+
+      <YouTubeFeed />
+    </div>
+  </section>
+
+  <!-- Section 09: 採用情報バナー（外部リンク） -->
+  <section class="py-12 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-gradient-to-r from-brand-primary to-brand-secondary text-white p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+        <div class="space-y-2 max-w-2xl">
+          <p class="font-en text-xs font-bold tracking-[0.2em] text-blue-200 uppercase">RECRUIT</p>
+          <h2 class="text-2xl md:text-3xl font-bold">不可能を可能にする挑戦を、ともに。</h2>
+          <p class="text-sm text-blue-100">未経験から熟練エンジニアまで、京都・久御山から世界のものづくりを支える仲間を募集しています。</p>
+        </div>
+        <a href={RECRUIT_URL} target="_blank" rel="noopener noreferrer" class="shrink-0 px-7 py-3.5 rounded-xl bg-white text-brand-primary hover:bg-slate-100 font-bold text-sm transition shadow">
+          採用情報を見る ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ productsData }}>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.home-prod-tab'));
+    const grid = document.getElementById('home-products-grid');
+    let carouselTimer = null;
+    let carouselPaused = false;
+    const mobileMedia = window.matchMedia('(max-width: 639px)');
+
+    function stopCarousel() {
+      if (carouselTimer) {
+        window.clearInterval(carouselTimer);
+        carouselTimer = null;
+      }
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      if (!grid || !mobileMedia.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      carouselTimer = window.setInterval(() => {
+        if (carouselPaused || document.hidden) return;
+        const cards = Array.from(grid.querySelectorAll('.home-prod-card'));
+        if (cards.length < 2) return;
+
+        const firstCard = cards[0];
+        const styles = window.getComputedStyle(grid);
+        const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+        const step = firstCard.getBoundingClientRect().width + gap;
+        const maxScroll = grid.scrollWidth - grid.clientWidth;
+
+        if (grid.scrollLeft >= maxScroll - 2) {
+          grid.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          grid.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      }, 3000);
+    }
+
+    if (grid) {
+      grid.addEventListener('mouseenter', () => { carouselPaused = true; });
+      grid.addEventListener('mouseleave', () => { carouselPaused = false; });
+      grid.addEventListener('touchstart', () => { carouselPaused = true; }, { passive: true });
+      grid.addEventListener('touchend', () => {
+        window.setTimeout(() => { carouselPaused = false; }, 5000);
+      }, { passive: true });
+      grid.addEventListener('scroll', () => {
+        if (mobileMedia.matches) grid.classList.add('is-scrolling');
+      }, { passive: true });
+      mobileMedia.addEventListener('change', startCarousel);
+      startCarousel();
+    }
+
+    function openProductDetail(id) {
+      const p = productsData.find((item) => item.id === id);
+      if (!p || typeof window.openDetailModal !== 'function') return;
+      const rows = [
+        { label: 'カテゴリ', val: p.category, en: false },
+        { label: '精度', val: p.precision, en: true },
+        { label: '寸法', val: p.size, en: true },
+        { label: '材質', val: p.material, en: false },
+      ].filter((r) => r.val);
+      const fallback = `https://placehold.co/800x500/${p.color || '0F2A4A'}/FFFFFF?text=${encodeURIComponent(p.name)}`;
+      window.openDetailModal(
+        p.name,
+        `<div class="space-y-6">
+          <div class="bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full max-h-[380px] object-contain" />
+          </div>
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <tbody class="divide-y divide-slate-200">
+                ${rows.map((r) => `<tr><th class="p-3 sm:p-3.5 bg-surface-gray w-28 sm:w-1/3 font-bold text-brand-primary">${r.label}</th><td class="p-3 sm:p-3.5 ${r.en ? 'font-en' : ''}">${r.val}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="flex flex-col sm:flex-row justify-end gap-3">
+            <button type="button" onclick="window.closeDetailModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">閉じる</button>
+            <a href="/contact/?type=${['組立製品', '設計製作品'].includes(p.category) ? 'fa' : 'machining'}" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand-accent text-white text-sm font-bold">類似製品について相談する →</a>
+          </div>
+        </div>`
+      );
+    }
+
+    function bindCards() {
+      document.querySelectorAll('.home-prod-card').forEach((card) => {
+        card.addEventListener('click', () => openProductDetail(card.getAttribute('data-product-id')));
+      });
+    }
+    bindCards();
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-category') || 'すべて';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.className = active
+            ? 'home-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-brand-primary text-white'
+            : 'home-prod-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-white border border-slate-200 text-ink-main hover:border-brand-secondary';
+        });
+        const list = cat === 'すべて' ? productsData.slice(0, 8) : productsData.filter((p) => p.category === cat).slice(0, 8);
+        if (grid) {
+          grid.innerHTML = list
+            .map(
+              (p) => `
+              <button type="button" data-product-id="${p.id}" class="home-prod-card shrink-0 w-[82%] sm:w-auto snap-start text-left cursor-pointer bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-brand-secondary hover:shadow-md transition group flex flex-col">
+                <div class="relative overflow-hidden bg-slate-100 w-full">
+                  <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-brand-primary/90 text-white text-[11px] font-bold">${p.category}</span>
+                </div>
+                <div class="p-4 flex-grow flex flex-col justify-between w-full">
+                  <div>
+                    <h3 class="text-sm font-bold text-brand-primary leading-snug mb-1.5 group-hover:text-brand-secondary">${p.name}</h3>
+                    ${p.size ? `<div class="font-en text-[11px] text-ink-muted">${p.size}</div>` : ''}
+                    ${p.material ? `<div class="text-[11px] text-ink-muted mt-0.5">材質：${p.material}</div>` : ''}
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-brand-secondary">
+                    <span>スペック詳細</span><span>→</span>
+                  </div>
+                </div>
+              </button>`
+            )
+            .join('');
+          bindCards();
+          if (grid) grid.scrollTo({ left: 0, behavior: 'auto' });
+          startCarousel();
+        }
+      });
+    });
+
+    fetch('/api/news-feed')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const listEl = document.getElementById('home-news-list');
+        if (!listEl || !data || !Array.isArray(data.posts) || data.posts.length === 0) return;
+        const dynamicHtml = data.posts
+          .slice(0, 2)
+          .map(
+            (post) => `
+            <a href="/news/" class="block py-4 hover:bg-surface-gray px-2 rounded transition bg-amber-50/40">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-en text-xs font-semibold text-ink-muted">${post.date || ''}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">最新情報</span>
+                <span class="px-2 py-0.5 rounded bg-white text-slate-500 text-[10px]">${post.source || 'メールフォーム投稿'}</span>
+              </div>
+              <div class="text-sm font-medium text-ink-main hover:text-brand-secondary">${post.title}</div>
+            </a>`
+          )
+          .join('');
+        listEl.insertAdjacentHTML('afterbegin', dynamicHtml);
+      })
+      .catch(() => {});
+  })();
+</script>

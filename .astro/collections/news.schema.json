@@ -1,0 +1,47 @@
+{
+  "$ref": "#/definitions/news",
+  "definitions": {
+    "news": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "最新情報",
+            "展示会情報",
+            "現場レポート",
+            "設備導入",
+            "自社製品",
+            "お知らせ"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "default": "サイト更新"
+        },
+        "title": {
+          "type": "string"
+        },
+        "excerpt": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "category",
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

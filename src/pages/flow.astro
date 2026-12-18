@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const withDrawing = [
+  { s: '01', t: 'お問い合わせ・図面送付', d: 'Webフォーム（PDF/DXF/STEP等添付可）またはお電話でお気軽にご連絡ください。' },
+  { s: '02', t: 'お見積り・納期回答（VA提案含む）', d: '図面を確認し、迅速にお見積り。コストダウンに繋がる形状・公差提案も積極的に行います。' },
+  { s: '03', t: 'ご発注・材料手配', d: '正式発注後、材料手配および最適な加工工程のスケジューリングを行います。' },
+  { s: '04', t: '製缶・溶接・機械加工・表面処理', d: '大型5面加工機やMCで高精度に加工。表面処理・塗装まで一貫管理します。' },
+  { s: '05', t: '品質検査（三次元測定）', d: 'CNC三次元測定機による厳密な検査を実施。ご希望により検査成績書を発行します。' },
+  { s: '06', t: '納品', d: '徹底した梱包のもと、指定納期厳守でお届けいたします。' },
+];
+
+const noDrawing = [
+  { s: '01', t: 'ヒアリング・現場視察', d: '図面は不要です。担当者が現場へ伺い、現在の課題や目標タクトを詳しく聴き取ります。' },
+  { s: '02', t: '構想設計・概算お見積り', d: '自動化・省力化の構想案（ポンチ絵・3Dイメージ）と概算費用・ROIをご提示します。' },
+  { s: '03', t: 'ご発注・詳細設計（機械・電気）', d: '3D CADによる詳細設計、制御盤・PLCソフト設計を進め、デザインレビューを実施します。' },
+  { s: '04', t: '部品加工・組立・電気配線', d: '自社工場（またはベトナム拠点）で部品製作から組立・配線まで一貫製造します。' },
+  { s: '05', t: 'デバッグ・社内立会検査（FAT）', d: '実ワークを用いた動作テストを行い、お客様立会いのもと性能を検証します。' },
+  { s: '06', t: '現地搬入・据付・試運転（SAT）', d: '国内外のお客様工場へ搬入・据付・立上げ調整を行います。' },
+  { s: '07', t: '保守・アフターメンテナンス', d: '稼働後のメンテナンスや将来の仕様変更・改造も責任をもってサポートします。' },
+];
+
+const faqs = [
+  { q: '試作1個だけの加工でも依頼できますか？', a: 'はい、1個からの単品・試作加工も喜んでお受けしております。量産を見据えた試作段階からのVA提案も可能です。' },
+  { q: '対応している図面データ形式を教えてください。', a: 'PDF、DXF、DWGなどの2D図面に加え、STEP、IGES、Parasolidなどの3D CADデータに対応しております。手書きのポンチ絵からのご相談も可能です。' },
+  { q: '秘密保持契約（NDA）の締結は可能ですか？', a: 'はい、お打ち合わせや図面ご提示の段階から秘密保持契約（NDA）を締結し、厳重に情報管理を行います。' },
+  { q: '工場見学はできますか？', a: 'はい、京都・久御山の本社工場をご見学いただけます。お問い合わせフォームよりご希望日時をお知らせください。' },
+];
+---
+
+<BaseLayout title="ご発注から納品までの流れ・FAQ" description="図面ありの部品加工フローと、図面なしのFA装置・自動化開発フロー、よくあるご質問をご案内します。">
+  <PageHeader pageKey="flow" enLabel="FLOW & FAQ" title="ご発注から納品までの流れ" lead="「図面がある部品加工」と「図面がないFA装置・自動化相談」それぞれの進め方を分かりやすくご案内します。" crumbs={[{ label: 'ご発注の流れ' }]} />
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10 bg-surface-gray p-2 rounded-2xl border border-slate-200">
+        <button type="button" id="tab-with-drawing" class="flow-tab py-4 px-5 rounded-xl font-bold text-sm transition bg-brand-primary text-white shadow">A. 図面ありでのご依頼（部品加工・組立）</button>
+        <button type="button" id="tab-no-drawing" class="flow-tab py-4 px-5 rounded-xl font-bold text-sm transition text-ink-main hover:bg-white">B. 図面なしでのご依頼（FA装置・自動化）</button>
+      </div>
+
+      <div id="panel-with-drawing" class="space-y-4">
+        {withDrawing.map((step) => (
+          <div class="flex items-start gap-4 sm:gap-6 p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-brand-primary text-white font-en font-extrabold flex items-center justify-center shrink-0 text-lg">{step.s}</div>
+            <div><h3 class="text-base sm:text-lg font-bold text-brand-primary mb-1">{step.t}</h3><p class="text-sm text-ink-muted leading-relaxed">{step.d}</p></div>
+          </div>
+        ))}
+      </div>
+
+      <div id="panel-no-drawing" class="space-y-4 hidden">
+        {noDrawing.map((step) => (
+          <div class="flex items-start gap-4 sm:gap-6 p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-brand-primary text-white font-en font-extrabold flex items-center justify-center shrink-0 text-lg">{step.s}</div>
+            <div><h3 class="text-base sm:text-lg font-bold text-brand-primary mb-1">{step.t}</h3><p class="text-sm text-ink-muted leading-relaxed">{step.d}</p></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-16 pt-12 border-t border-slate-200">
+        <h2 class="text-2xl font-bold text-brand-primary mb-6">よくあるご質問（FAQ）</h2>
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 bg-surface-gray p-5">
+              <summary class="font-bold text-sm sm:text-base text-brand-primary cursor-pointer list-none flex items-center justify-between">
+                <span>Q. {faq.q}</span><span class="text-brand-secondary font-bold ml-4 group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-sm text-ink-muted mt-3 pt-3 border-t border-slate-200 leading-relaxed">A. {faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabWith = document.getElementById('tab-with-drawing');
+    const tabNo = document.getElementById('tab-no-drawing');
+    const panelWith = document.getElementById('panel-with-drawing');
+    const panelNo = document.getElementById('panel-no-drawing');
+    function activate(mode) {
+      const isNo = mode === 'no-drawing';
+      if (tabWith) tabWith.className = !isNo ? 'flow-tab py-4 px-5 rounded-xl font-bold text-sm transition bg-brand-primary text-white shadow' : 'flow-tab py-4 px-5 rounded-xl font-bold text-sm transition text-ink-main hover:bg-white';
+      if (tabNo) tabNo.className = isNo ? 'flow-tab py-4 px-5 rounded-xl font-bold text-sm transition bg-brand-primary text-white shadow' : 'flow-tab py-4 px-5 rounded-xl font-bold text-sm transition text-ink-main hover:bg-white';
+      if (panelWith) panelWith.classList.toggle('hidden', isNo);
+      if (panelNo) panelNo.classList.toggle('hidden', !isNo);
+    }
+    if (tabWith) tabWith.addEventListener('click', () => activate('with-drawing'));
+    if (tabNo) tabNo.addEventListener('click', () => activate('no-drawing'));
+    if (window.location.hash === '#no-drawing') activate('no-drawing');
+  })();
+</script>

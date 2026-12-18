@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const docs = [
+  { id: 'doc-company', title: '株式会社シオガイ精機 会社案内・総合カタログ（PDF）', desc: '会社概要、一貫生産体制、2大事業（部品加工・FA装置）の強みをまとめた総合資料です。' },
+  { id: 'doc-equipment', title: '保有設備一覧・加工能力スペック表（PDF）', desc: '門型5面加工機・縦型MC・三次元測定機などの型式・ストローク・台数一覧です。' },
+  { id: 'doc-cases', title: '部品加工・FA自動化 課題解決事例集（PDF）', desc: 'VA/VE提案やベトナム拠点活用によるコスト削減・省人化の導入事例を厳選収録。' },
+];
+---
+
+<BaseLayout title="資料ダウンロード" description="会社案内・保有設備一覧・導入事例集などの資料をPDF形式でご用意しております。最小限の項目をご入力いただくだけですぐにダウンロードいただけます。" hideCta={true}>
+  <PageHeader pageKey="download" enLabel="DOCUMENT DOWNLOAD" title="資料ダウンロード" lead="会社案内・保有設備一覧・導入事例集などの資料をPDF形式でご用意しております。最小限の項目をご入力いただくだけですぐにダウンロードいただけます。" crumbs={[{ label: '資料ダウンロード' }]} />
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <form id="download-form" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <label class="block text-sm font-bold text-brand-primary mb-3">ご希望の資料（複数選択可） <span class="text-brand-accent text-xs ml-1">必須</span></label>
+          <div class="space-y-2.5">
+            {docs.map((d, idx) => (
+              <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:bg-surface-gray transition">
+                <input type="checkbox" name="downloadDocs" value={d.id} checked={idx === 0} class="w-4 h-4 mt-0.5 rounded border-slate-300 text-brand-accent focus:ring-brand-accent shrink-0" />
+                <div><div class="text-sm font-bold text-brand-primary">{d.title}</div><div class="text-xs text-ink-muted mt-0.5">{d.desc}</div></div>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div><label for="dl-company" class="block text-sm font-bold text-brand-primary mb-1.5">貴社名 <span class="text-brand-accent text-xs">必須</span></label><input type="text" id="dl-company" required placeholder="例：株式会社〇〇製作所" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+          <div><label for="dl-name" class="block text-sm font-bold text-brand-primary mb-1.5">ご担当者名 <span class="text-brand-accent text-xs">必須</span></label><input type="text" id="dl-name" required placeholder="例：山田 太郎" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        </div>
+        <div><label for="dl-email" class="block text-sm font-bold text-brand-primary mb-1.5">メールアドレス <span class="text-brand-accent text-xs">必須</span></label><input type="email" id="dl-email" required placeholder="name@example.co.jp" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-secondary" /></div>
+        <div>
+          <label for="dl-purpose" class="block text-sm font-bold text-brand-primary mb-1.5">ダウンロードの目的 <span class="text-brand-accent text-xs">必須</span></label>
+          <select id="dl-purpose" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-secondary">
+            <option value="">選択してください</option>
+            <option value="部品加工の外注先・協力工場の検討">部品加工の外注先・協力工場の検討</option>
+            <option value="FA装置・省力化設備の導入検討">FA装置・省力化設備の導入検討</option>
+            <option value="海外調達・コストダウンの検討">海外調達・コストダウンの検討</option>
+            <option value="情報収集・社内共有のため">情報収集・社内共有のため</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2.5 text-xs text-ink-muted cursor-pointer"><input type="checkbox" required class="w-4 h-4 rounded border-slate-300" /><span><a href="/privacy/" target="_blank" class="underline text-brand-secondary">個人情報保護方針</a>に同意して資料をダウンロードします。</span></label>
+        <div id="dl-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+        <button type="submit" id="dl-submit-btn" class="w-full py-4 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-bold text-base shadow-lg transition disabled:opacity-60">入力を完了して資料をダウンロードする</button>
+      </form>
+
+      <div id="dl-complete" class="hidden bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm text-center fade-in">
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-5 text-2xl font-bold">✓</div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-3">資料ダウンロードの準備が整いました</h2>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">ご入力いただきありがとうございます。確認メール（ダウンロードURL付き）をお送りいたしました。<br />以下のボタンからもすぐにPDF資料をダウンロードいただけます。</p>
+        <div id="dl-links-list" class="space-y-3 text-left mb-8"></div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/contact/" class="px-6 py-3 rounded-xl border border-brand-primary text-brand-primary font-bold text-sm hover:bg-surface-gray transition">続けてお問い合わせ・お見積りへ</a>
+          <a href="/" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-bold text-sm hover:bg-brand-secondary transition">TOPページへ戻る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('download-form');
+    const errBox = document.getElementById('dl-error');
+    const submitBtn = document.getElementById('dl-submit-btn');
+    const completeBox = document.getElementById('dl-complete');
+    const linksList = document.getElementById('dl-links-list');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errBox) { errBox.classList.add('hidden'); errBox.textContent = ''; }
+      const checkedDocs = Array.from(document.querySelectorAll('input[name="downloadDocs"]:checked')).map((el) => el.value);
+      if (checkedDocs.length === 0) {
+        if (errBox) { errBox.textContent = 'ご希望の資料を1つ以上選択してください。'; errBox.classList.remove('hidden'); }
+        return;
+      }
+      const payload = {
+        docs: checkedDocs,
+        company: document.getElementById('dl-company')?.value || '',
+        name: document.getElementById('dl-name')?.value || '',
+        email: document.getElementById('dl-email')?.value || '',
+        purpose: document.getElementById('dl-purpose')?.value || '',
+      };
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '送信処理中...'; }
+      try {
+        const res = await fetch('/api/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || '送信に失敗しました。');
+        if (linksList && Array.isArray(data.downloads)) {
+          linksList.innerHTML = data.downloads
+            .map((doc) => `<div class="p-4 rounded-xl bg-surface-gray border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><span class="text-sm font-bold text-brand-primary">${doc.title}</span><a href="${doc.path}" download class="shrink-0 text-center px-4 py-2 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition">PDFをダウンロード ↓</a></div>`)
+            .join('');
+        }
+        form.classList.add('hidden');
+        if (completeBox) completeBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        if (errBox) { errBox.textContent = err instanceof Error ? err.message : '通信エラーが発生しました。'; errBox.classList.remove('hidden'); }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '入力を完了して資料をダウンロードする'; }
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-logo-blue: #0000cd;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  color: #1E293B;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.home-products-carousel {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-products-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  word-break: auto-phrase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-dropdown:hover .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+}
+
+/* スクロール連動アニメーション（モックアップ index_03.html 完全準拠） */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item.reveal-image {
+  filter: blur(12px) brightness(0.7) saturate(0.8);
+  transform: translateY(36px) scale(0.88) rotate(-1.5deg);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s ease;
+}
+
+img.reveal-image.is-visible {
+  filter: blur(0) brightness(0.92) contrast(1.06) saturate(1.15)
+    drop-shadow(0 16px 28px rgb(15 42 74 / 0.22));
+  transform: translateY(0) scale(1) rotate(0);
+}
+
+/* 画像への黒フィルターエフェクト（背景装飾画像を除く） */
+main img:not([aria-hidden='true']) {
+  filter: brightness(0.76) contrast(1.06);
+  transition: filter 0.55s ease, transform 0.55s ease, opacity 0.7s ease;
+}
+
+main img:not([aria-hidden='true']):hover,
+.group:hover img:not([aria-hidden='true']) {
+  filter: brightness(0.92) contrast(1.02);
+}
+
+main img.reveal-image.is-visible:hover,
+.group:hover img.reveal-image.is-visible {
+  filter: brightness(1) contrast(1.03) saturate(1.18)
+    drop-shadow(0 16px 28px rgb(15 42 74 / 0.22));
+}
+
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+  --tw-gradient-from: rgb(8 25 46 / 0.9) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(8 25 46 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}

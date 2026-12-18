@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SmartImage from '../../components/SmartImage.astro';
+import productsData from '../../data/products.json';
+
+const categories = ['すべて', 'アルミニウム', '鉄鋼', 'ステンレス', '海外加工品', '組立製品', '設計製作品'];
+const categoryCounts = categories.map((cat) => ({
+  name: cat,
+  count: cat === 'すべて' ? productsData.length : productsData.filter((p) => p.category === cat).length,
+}));
+---
+
+<BaseLayout title="製品・加工事例" description="アルミニウム・鉄鋼・ステンレスの精密加工品、海外加工品、組立製品、設計製作品など全44件の実績をご紹介します。">
+  <PageHeader pageKey="products" enLabel="PRODUCTS & WORKS" title="製品・加工事例" lead="アルミニウム・鉄鋼・ステンレスの精密加工品から、海外加工品、組立製品、設計製作品まで全44件の実績をご紹介します。" crumbs={[{ label: '製品・加工事例' }]} />
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 mb-8" id="products-filter-tabs">
+        {categoryCounts.map((cat, idx) => (
+          <button type="button" data-category={cat.name} class={`prod-tab px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${idx === 0 ? 'bg-brand-primary text-white shadow' : 'bg-white border border-slate-200 text-ink-main hover:border-brand-secondary'}`}>
+            <span>{cat.name}</span>
+            <span class={`font-en text-[10px] px-1.5 py-0.5 rounded-full ${idx === 0 ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}`}>{cat.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {productsData.map((p) => (
+          <button type="button" data-product-id={p.id} data-category={p.category} class="prod-card text-left cursor-pointer bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-brand-secondary hover:shadow-md transition group flex flex-col">
+            <div class="relative overflow-hidden bg-slate-100 w-full">
+              <SmartImage src={p.img} alt={p.name} width={600} height={400} bgHex={p.color} label={p.name} class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded bg-brand-primary/90 text-white text-[11px] font-bold">{p.category}</span>
+            </div>
+            <div class="p-5 flex-grow flex flex-col justify-between w-full">
+              <div>
+                <h2 class="text-sm font-bold text-brand-primary leading-snug mb-2.5 group-hover:text-brand-secondary">{p.name}</h2>
+                <dl class="space-y-1 text-xs text-ink-muted">
+                  {p.precision && <div class="flex gap-2"><dt class="text-slate-400 shrink-0">精度</dt><dd class="font-en">{p.precision}</dd></div>}
+                  {p.size && <div class="flex gap-2"><dt class="text-slate-400 shrink-0">寸法</dt><dd class="font-en">{p.size}</dd></div>}
+                  {p.material && <div class="flex gap-2"><dt class="text-slate-400 shrink-0">材質</dt><dd class="font-medium text-ink-main">{p.material}</dd></div>}
+                </dl>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-brand-secondary">詳細を見る →</div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ productsData }}>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.prod-tab'));
+    const cards = Array.from(document.querySelectorAll('.prod-card'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-category') || 'すべて';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          const badge = t.querySelector('span:last-child');
+          t.className = active
+            ? 'prod-tab px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-brand-primary text-white shadow'
+            : 'prod-tab px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-white border border-slate-200 text-ink-main hover:border-brand-secondary';
+          if (badge) badge.className = active ? 'font-en text-[10px] px-1.5 py-0.5 rounded-full bg-white/20 text-white' : 'font-en text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+        });
+        cards.forEach((card) => card.classList.toggle('hidden', cat !== 'すべて' && card.getAttribute('data-category') !== cat));
+      });
+    });
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const p = productsData.find((item) => item.id === card.getAttribute('data-product-id'));
+        if (!p || typeof window.openDetailModal !== 'function') return;
+        const rows = [
+          { label: 'カテゴリ', val: p.category, en: false },
+          { label: '精度', val: p.precision, en: true },
+          { label: '寸法', val: p.size, en: true },
+          { label: '材質', val: p.material, en: false },
+        ].filter((r) => r.val);
+        const fallback = `https://placehold.co/800x500/${p.color || '0F2A4A'}/FFFFFF?text=${encodeURIComponent(p.name)}`;
+        window.openDetailModal(
+          p.name,
+          `<div class="space-y-6">
+            <div class="bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center"><img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full max-h-[380px] object-contain" /></div>
+            <div class="border border-slate-200 rounded-xl overflow-hidden"><table class="w-full text-xs sm:text-sm text-left"><tbody class="divide-y divide-slate-200">${rows.map((r) => `<tr><th class="p-3 sm:p-3.5 bg-surface-gray w-28 sm:w-1/3 font-bold text-brand-primary">${r.label}</th><td class="p-3 sm:p-3.5 ${r.en ? 'font-en' : ''}">${r.val}</td></tr>`).join('')}</tbody></table></div>
+            <div class="flex flex-col sm:flex-row justify-end gap-3"><button type="button" onclick="window.closeDetailModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">閉じる</button><a href="/contact/?type=${['組立製品', '設計製作品'].includes(p.category) ? 'fa' : 'machining'}" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand-accent text-white text-sm font-bold">類似製品について相談する →</a></div>
+          </div>`
+        );
+      });
+    });
+  })();
+</script>

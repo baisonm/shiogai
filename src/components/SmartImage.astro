@@ -1,0 +1,64 @@
+---
+export interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  bgHex?: string;
+  label?: string;
+  class?: string;
+  ariaHidden?: boolean;
+}
+
+const {
+  src,
+  alt,
+  width = 800,
+  height = 500,
+  bgHex = '0F2A4A',
+  label,
+  class: className = '',
+  ariaHidden = false,
+} = Astro.props;
+
+const SAMPLE_IMAGE_MAP: Record<string, string> = {
+  'hero-bg.jpg': 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1600&q=80',
+  'hero-factory.jpg': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+  'service-machining.jpg': 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
+  'service-fa.jpg': 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
+  'equipment-cmm.jpg': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80',
+  'strength-craft.jpg': 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1000&q=80',
+  'product-shuman.jpg': 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80',
+  'product-washer.jpg': 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80',
+  'global-vietnam.jpg': 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+  'equip-gantry.jpg': 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80',
+  'equip-mc.jpg': 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80',
+  'equip-boring.jpg': 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80',
+  'equip-3d.jpg': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80',
+  'company-map.jpg': 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+  'ig-01.jpg': 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=500&q=80',
+  'ig-02.jpg': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=500&q=80',
+  'ig-03.jpg': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=500&q=80',
+  'ig-04.jpg': 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&q=80',
+  'ig-05.jpg': 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80',
+  'ig-06.jpg': 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=500&q=80',
+};
+
+const isExternal = /^https?:\/\//i.test(src);
+const resolvedSrc = isExternal ? src : `/img/${src}`;
+const sampleUrl = !isExternal ? SAMPLE_IMAGE_MAP[src] : undefined;
+const placeholderUrl = `https://placehold.co/${width}x${height}/${bgHex}/FFFFFF?text=${encodeURIComponent(label || src)}`;
+
+const onErrorScript = sampleUrl
+  ? `if(this.dataset.triedSample!=='1'){this.dataset.triedSample='1';this.src='${sampleUrl}';}else{this.onerror=null;this.src='${placeholderUrl}';}`
+  : `this.onerror=null;this.src='${placeholderUrl}';`;
+---
+
+<img
+  src={resolvedSrc}
+  alt={alt}
+  class={className}
+  loading="lazy"
+  aria-hidden={ariaHidden ? 'true' : undefined}
+  onerror={onErrorScript}
+/>

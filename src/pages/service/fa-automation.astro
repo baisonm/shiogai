@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const checklists = [
+  '熟練作業員に頼っている手組み工程を完全自動化・省人化したい',
+  '既存設備のタクトタイムを短縮し、生産キャパシティを引き上げたい',
+  '目視検査や搬送・パレタイジング工程のヒューマンエラーをなくしたい',
+  '海外工場向けに、コストを抑えつつ日本品質の自動機を導入したい',
+  '古い専用機の部品が廃盤になり、改造・リプレイスを相談したい',
+  '仕様が固まっていないが、現場を見て最適な自動化案を提案してほしい',
+];
+
+const categories = [
+  { t: '自動組立装置', d: 'パーツフィーダー・ロボット・画像検査を組み合わせた高精度な自動組立ライン。' },
+  { t: '噴霧塗装自動機', d: '均一な膜厚制御と環境配慮を両立する自動塗装・乾燥システム。' },
+  { t: '搬送・パレタイジング装置', d: '重量物から精密ワークまで、工程間の搬送・整列を自動化。' },
+  { t: '各種検査・計測装置', d: 'カメラ・レーザーセンサーを用いた外観検査、寸法・リーク自動検査機。' },
+  { t: '専用洗浄・乾燥装置', d: 'ワーク形状に合わせた高効率洗浄・水切り乾燥ユニット。' },
+  { t: '既存設備の改造・オーバーホール', d: '他社製設備の制御更新、機構改造、メンテナンスも柔軟に対応。' },
+];
+---
+
+<BaseLayout title="FA装置・自動機 設計製造" description="省力化・自動化設備の構想設計から部品加工・組立・制御・現地据付まで完全オーダーメイドで製造します。">
+  <PageHeader
+    pageKey="fa"
+    enLabel="FA AUTOMATION"
+    title="FA装置・自動機 設計製造"
+    lead="現場の課題をゼロから形にする、完全オーダーメイドの省力化・自動化設備。図面のない構想段階から伴走します。"
+    crumbs={[{ label: '事業案内', href: '/service/' }, { label: 'FA装置・自動機 設計製造' }]}
+  />
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div class="bg-surface-gray rounded-2xl p-8 border border-slate-200">
+        <h2 class="text-xl md:text-2xl font-bold text-brand-primary mb-6">こんな生産現場の課題を解決します</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          {checklists.map((item) => (
+            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200">
+              <span class="w-5 h-5 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span class="font-medium text-ink-main">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-brand-primary mb-6">対応可能な装置カテゴリ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {categories.map((c) => (
+            <div class="p-6 rounded-xl border border-slate-200 hover:border-brand-secondary transition">
+              <h3 class="text-base font-bold text-brand-primary mb-2">{c.t}</h3>
+              <p class="text-xs text-ink-muted leading-relaxed">{c.d}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/flow/#no-drawing" class="px-6 py-3 rounded-xl bg-brand-primary text-white font-bold text-sm hover:bg-brand-secondary transition">図面なしの開発フローを見る →</a>
+          <a href="/solutions/" class="px-6 py-3 rounded-xl border border-brand-primary text-brand-primary font-bold text-sm hover:bg-surface-gray transition">FA導入事例（困難解決メソッド）を見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

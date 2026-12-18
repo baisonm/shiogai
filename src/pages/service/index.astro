@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const steps = [
+  { num: '01', name: 'ヒアリング・企画', desc: '現場視察・課題抽出' },
+  { num: '02', name: '機械・電気設計', desc: '3D CAD・制御設計' },
+  { num: '03', name: '製缶・溶接・加工', desc: '5面加工・MC・研削' },
+  { num: '04', name: '表面処理・塗装', desc: '焼鈍・アルマイト・塗装' },
+  { num: '05', name: '機械組立・配線', desc: '精密組立・制御盤製作' },
+  { num: '06', name: 'デバッグ・検査', desc: '三次元測定・FAT立会' },
+  { num: '07', name: '納入・現地据付', desc: '国内外の現場立上げ' },
+  { num: '08', name: '保守・アフター', desc: '改造・メンテナンス' },
+];
+---
+
+<BaseLayout title="事業案内（シオガイのできること）" description="企画設計から加工・組立・現地据付・保守まで一貫対応する株式会社シオガイ精機の事業案内。">
+  <PageHeader
+    pageKey="service"
+    enLabel="SERVICE"
+    title="事業案内（シオガイのできること）"
+    lead="自慢は多角的な総合力。だから、答えはひとつじゃない！部品1個の加工からFA自動機の一括開発、海外生産まで最適な解をご提案します。"
+    crumbs={[{ label: '事業案内' }]}
+  />
+
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-primary mb-3">ワンストップ一貫生産体制</h2>
+        <p class="text-sm text-ink-muted">企画設計からアフターフォローまで全8工程を自社一貫対応。「加工のみ」「組立のみ」の部分依頼も、「丸投げ」の一括依頼も柔軟にお受けします。</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {steps.map((s) => (
+          <div class="p-5 rounded-xl bg-surface-gray border border-slate-200 relative">
+            <div class="font-en text-xs font-extrabold text-brand-accent mb-1">STEP {s.num}</div>
+            <div class="text-sm md:text-base font-bold text-brand-primary mb-1">{s.name}</div>
+            <div class="text-xs text-ink-muted">{s.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-brand-primary mb-8 text-center">3つの事業領域</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-en text-xs font-bold text-brand-accent mb-1">SERVICE 01</div>
+            <h3 class="text-xl font-bold text-brand-primary mb-3">金属機械部品加工</h3>
+            <p class="text-sm text-ink-muted mb-6">最大5,200mmの超大型5面加工機をはじめ、精密マシニング・横中ぐり・製缶溶接まであらゆる金属・樹脂加工に対応。</p>
+          </div>
+          <a href="/service/machining/" class="block text-center w-full py-2.5 rounded-lg bg-brand-primary text-white text-sm font-bold hover:bg-brand-secondary transition">詳細を見る →</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-en text-xs font-bold text-brand-accent mb-1">SERVICE 02</div>
+            <h3 class="text-xl font-bold text-brand-primary mb-3">FA装置・自動機 設計製造</h3>
+            <p class="text-sm text-ink-muted mb-6">省力化・自動化装置、塗装自動機、検査装置の構想設計から制御・デバッグ・据付まで完全オーダーメイドで製造。</p>
+          </div>
+          <a href="/service/fa-automation/" class="block text-center w-full py-2.5 rounded-lg bg-brand-primary text-white text-sm font-bold hover:bg-brand-secondary transition">詳細を見る →</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-en text-xs font-bold text-brand-accent mb-1">SERVICE 03</div>
+            <h3 class="text-xl font-bold text-brand-primary mb-3">海外展開・グローバル調達</h3>
+            <p class="text-sm text-ink-muted mb-6">シオガイ精機ベトナムを拠点に、日本品質を維持した大幅コストダウンと東南アジア現地工場への直接据付を実現。</p>
+          </div>
+          <a href="/service/global/" class="block text-center w-full py-2.5 rounded-lg bg-brand-primary text-white text-sm font-bold hover:bg-brand-secondary transition">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

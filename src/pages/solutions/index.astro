@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const solutions = (await getCollection('solutions')).sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
+const tags = ['すべて', '作業を自動化・省力化したい', '生産コストを大幅削減したい', '海外工場へ設備を導入したい', '大型・難加工部品を任せたい'];
+---
+
+<BaseLayout title="困難解決メソッド（課題解決事例）" description="自動化・省力化、コスト削減、海外拠点活用、大型難加工など、お客様の課題を解決した事例をBefore/Afterでご紹介します。">
+  <PageHeader pageKey="solutions" enLabel="SOLUTIONS" title="困難解決メソッド（課題解決事例）" lead="「自動化したい」「コストを下げたい」「海外工場に納めたい」など、お客様の具体的なお悩みを解決した実績をBefore/After形式でご紹介します。" crumbs={[{ label: '困難解決メソッド' }]} />
+  <section class="py-16 bg-surface-gray">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap gap-2 mb-8" id="solution-filter-tabs">
+        {tags.map((t, idx) => (
+          <button type="button" data-tag={t} class={`sol-tab px-4 py-2 rounded-full text-xs font-bold transition ${idx === 0 ? 'bg-brand-primary text-white shadow' : 'bg-white border border-slate-200 text-ink-main hover:border-brand-secondary'}`}>{t}</button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {solutions.map((s) => (
+          <a href={`/solutions/${s.slug}/`} data-tag={s.data.tag} class="sol-card bg-white rounded-2xl border border-slate-200 p-6 md:p-8 hover:border-brand-secondary hover:shadow-lg transition flex flex-col justify-between group">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-blue-50 text-brand-secondary text-xs font-bold">{s.data.client}</span>
+                <span class="px-2.5 py-1 rounded bg-brand-accent/10 text-brand-accent text-xs font-bold"># {s.data.tag}</span>
+              </div>
+              <h2 class="text-lg md:text-xl font-bold text-brand-primary mb-3 group-hover:text-brand-secondary transition">{s.data.title}</h2>
+              <p class="text-sm text-ink-muted leading-relaxed mb-4">{s.data.summary}</p>
+              <div class="bg-surface-gray rounded-xl p-4 text-xs space-y-2 mb-4">
+                <div><strong class="text-brand-primary">Before：</strong>{s.data.before.slice(0, 65)}...</div>
+                <div><strong class="text-brand-accent">After：</strong>{s.data.after.slice(0, 65)}...</div>
+              </div>
+            </div>
+            <div class="text-sm font-bold text-brand-secondary flex items-center justify-between pt-2"><span>詳細ストーリーを読む</span><span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.sol-tab'));
+    const cards = Array.from(document.querySelectorAll('.sol-card'));
+    function applyFilter(tag) {
+      tabs.forEach((t) => {
+        const active = (t.getAttribute('data-tag') || 'すべて') === tag;
+        t.className = active
+          ? 'sol-tab px-4 py-2 rounded-full text-xs font-bold transition bg-brand-primary text-white shadow'
+          : 'sol-tab px-4 py-2 rounded-full text-xs font-bold transition bg-white border border-slate-200 text-ink-main hover:border-brand-secondary';
+      });
+      cards.forEach((card) => card.classList.toggle('hidden', tag !== 'すべて' && card.getAttribute('data-tag') !== tag));
+    }
+    tabs.forEach((tab) => tab.addEventListener('click', () => applyFilter(tab.getAttribute('data-tag') || 'すべて')));
+    const initialTag = new URLSearchParams(window.location.search).get('tag');
+    if (initialTag) applyFilter(initialTag);
+  })();
+</script>

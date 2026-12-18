@@ -1,0 +1,9 @@
+name = "shiogai-seiki-web"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+# スタッフ専用「最新情報」記事投稿を即時反映する場合は KV Namespace を作成して ID を設定してください
+# [[kv_namespaces]]
+# binding = "NEWS_KV"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
